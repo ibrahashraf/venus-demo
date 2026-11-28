@@ -154,7 +154,7 @@ export default function CartSecondStep( {
 
               
         {/* Totals */}
-        <div className="border-y">
+        {/* <div className="border-y">
           <label className={`flex items-center gap-2 py-4 px-4 border-b rounded-sm ${paymentMethod === "Paymob" ? "bg-neutral-100" : ""}`}>
             <input
               type="radio"
@@ -175,7 +175,7 @@ export default function CartSecondStep( {
             />
             <span>الدفع عند الاستلام</span>
           </label>
-        </div>
+        </div> */}
         <div className="space-y-3">
           <div className="flex justify-between text-lg">
             <span>الإجمالي ({cart.length}) منتجات</span>
@@ -218,9 +218,7 @@ export default function CartSecondStep( {
         >
           {isLoading ? (
             'جاري التحميل...'
-            ) : paymentMethod === 'Pay on Delivery' 
-            ? 'إتمام الطلب' 
-            : (<> المتابعة للدفع <Lock fontSize="small" /></>)
+            ) : 'إتمام الطلب' 
           }
         </Button>
       </div>

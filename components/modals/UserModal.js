@@ -42,7 +42,7 @@ export default function UserModal({ onClose }) {
                     <div className="text-2xl font-bold bg-neutral-50 absolute top-4 left-1/2 transform -translate-x-1/2 text-accent">{session.user.name}</div>
                     <div />
                 </div>
-                <div className="flex p-1 pb-4 flex-col gap-4 text-xl  [&>*]:w-full [&>*]:pt-3  [&>*]:pl-8  w-full items-center justify-start ">
+                <div className="flex p-1 pb-4 flex-col gap-4 text-xl  [&>*]:w-full [&>*]:pt-3  [&>*]:pr-8  w-full items-center justify-start text-right ">
                     <Link href="/WishList" onClick={ () => onClose} >
                         المفضلة
                     </Link>
