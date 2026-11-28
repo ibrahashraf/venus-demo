@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/router";
 import Script from "next/script";
 
-const PIXEL_ID = "1830138651647370";
+const PIXEL_ID = "1149873444195113";
 
 export default function MetaPixel() {
   const router = useRouter();
