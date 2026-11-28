@@ -10,11 +10,13 @@ import { Cairo } from 'next/font/google';
 import Header from "@/components/Header";
 import AnnouncementStrip from "@/components/AnnouncementStrip";
 import Footer from "@/components/Footer";
+import MetaPixel from "@/components/MetaPixel";
 
 const cairo = Cairo({ subsets: ['arabic'], variable: '--font-cairo' });
 export default function App({ Component, pageProps: { session, ...pageProps } }) {
   return (
     <SessionProvider session={session} >
+      <MetaPixel />
       <main className={`${cairo.variable} font-arabic`}>
           <PromotionDisplayContextProvider>
             <CartContextProvider>
