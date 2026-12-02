@@ -40,26 +40,13 @@ export default function ShippingForm({ state, shippingOptions, onSubmit }) {
   };
 
   return (
-    <div>
-      <input
-        type="number"
-        name="phone"
-        placeholder="أدخل رقم الهاتف"
-        className={`w-full rounded-sm p-3 focus:outline-none border-b ${
-          formErrors.phone ? "border-red-500" : "border-gray-300 focus:border-black"
-        }`}
-        value={localState.phone || ""}
-        onChange={(e) => handleChange("phone", e.target.value)}
-      />
-      {formErrors.phone && (
-        <p className="text-red-500 text-sm mt-1">{formErrors.phone}</p>
-      )}
-
+    <div className="flex flex-col gap-2 text-right">
+      <label className="mt-2 pr-3 font-semibold">الأسم الثنائي</label>
       <input
         type="text"
         name="name"
         placeholder="أدخل الاسم"
-        className={`w-full rounded-sm p-3 focus:outline-none border-b ${
+        className={`w-full text-right rounded-sm p-3 focus:outline-none border-b ${
           formErrors.name ? "border-red-500" : "border-gray-300 focus:border-black"
         }`}
         value={localState.name || ""}
@@ -68,10 +55,25 @@ export default function ShippingForm({ state, shippingOptions, onSubmit }) {
       {formErrors.name && (
         <p className="text-red-500 text-sm mt-1">{formErrors.name}</p>
       )}
-
+      <label className=" mt-2 pr-3 font-semibold"> WhatsApp رقم الواتساب للتواصل</label>
+      <input
+        type="number"
+        name="phone"
+        placeholder="أدخل رقم الواتساب"
+        className={`w-full text-right rounded-sm p-3 focus:outline-none border-b ${
+          formErrors.phone ? "border-red-500" : "border-gray-300 focus:border-black"
+        }`}
+        value={localState.phone || ""}
+        onChange={(e) => handleChange("phone", e.target.value)}
+      />
+      {formErrors.phone && (
+        <p className="text-red-500 text-sm mt-1">{formErrors.phone}</p>
+      )}
+      
+      <label className=" mt-2 pr-3 font-semibold"> المحافظة</label>
       <select
         name="governorate"
-        className={`w-full rounded-sm p-3 focus:outline-none border-b ${
+        className={`w-full text-right rounded-sm p-3 focus:outline-none border-b ${
           formErrors.governorate ? "border-red-500" : "border-gray-300 focus:border-black"
         }`}
         value={localState.governorate || ""}
@@ -99,11 +101,12 @@ export default function ShippingForm({ state, shippingOptions, onSubmit }) {
         <p className="text-red-500 text-sm mt-1">{formErrors.governorate}</p>
       )}
 
+      <label className=" mt-2 pr-3 font-semibold"> المدينة</label>
       <input
         type="text"
         name="city"
         placeholder="أدخل المدينة"
-        className={`w-full rounded-sm p-3 focus:outline-none border-b ${
+        className={`w-full text-right rounded-sm p-3 focus:outline-none border-b ${
           formErrors.city ? "border-red-500" : "border-gray-300 focus:border-black"
         }`}
         value={localState.city || ""}
@@ -113,11 +116,12 @@ export default function ShippingForm({ state, shippingOptions, onSubmit }) {
         <p className="text-red-500 text-sm mt-1">{formErrors.city}</p>
       )}
 
+      <label className=" mt-2 pr-3 font-semibold"> العنوان</label>
       <input
         type="text"
         name="address"
         placeholder="أدخل العنوان"
-        className={`w-full rounded-sm p-3 focus:outline-none border-b ${
+        className={`w-full text-right rounded-sm p-3 focus:outline-none border-b ${
           formErrors.address ? "border-red-500" : "border-gray-300 focus:border-black"
         }`}
         value={localState.address || ""}
@@ -127,7 +131,7 @@ export default function ShippingForm({ state, shippingOptions, onSubmit }) {
         <p className="text-red-500 text-sm mt-1">{formErrors.address}</p>
       )}
 
-      <div className="text-left">
+      <div className="text-right">
         <Button
           variant="primary"
           onClick={saveForm}

@@ -126,7 +126,7 @@ export default function CartSecondStep( {
       </div>
     
       {/* Checkout Form */}
-      <div className="bg-secondary shadow  rounded-sm p-6 space-y-5 text-left">
+      <div className="bg-secondary shadow  rounded-sm p-6 space-y-5 text-right">
         <h2 className="text-2xl font-bold mt-0">بيانات الشحن</h2>
         {!editMode ? (
           <div className="space-y-2 border relative rounded-sm p-4">
@@ -176,7 +176,7 @@ export default function CartSecondStep( {
             <span>الدفع عند الاستلام</span>
           </label>
         </div> */}
-        <div className="space-y-3">
+        <div className="space-y-3" dir="rtl">
           <div className="flex justify-between text-lg">
             <span>الإجمالي ({cart.length}) منتجات</span>
             <span>{subtotal} EGP</span>
@@ -221,6 +221,15 @@ export default function CartSecondStep( {
             ) : 'إتمام الطلب' 
           }
         </Button>
+        <p className="text-sm text-gray-500 mt-2">
+          . سيتم التواصل معك عبر واتساب لتأكيد الطلب وموعد التوصيل
+        </p>
+        <p className="text-sm text-gray-500 mt-1">
+          جميع الأسعار تشمل ضريبة القيمة المضافة
+        </p>
+        <p className="text-sm text-gray-500 mt-1">
+          يحق استبدال أو استرجاع المنتجات خلال 7 أيام من تاريخ الاستلام وفقاً لسياسة الاسترجاع الخاصة بنا
+        </p>
       </div>
     </div>
   );
