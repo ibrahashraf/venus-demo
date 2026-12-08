@@ -187,6 +187,11 @@ export default function Products({  }) {
       }
     };
 
+    const handleLoadMore = () => {
+  if (loading || page >= pages) return;
+
+  setPage(prev => prev + 1);
+};
   const FilterButton = ({ title, onClick }) => (
     <button 
       onClick={onClick}
@@ -436,32 +441,26 @@ export default function Products({  }) {
             </div>
     
             {/* Products Grid */}
-            { loading 
-              ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2  lg:grid-cols-4 gap-6 mt-20">
-                  {[...Array(8)].map((_, index) => (
-                    <div key={index}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-20">
+                {filteredProducts.map((product) => (
+                  <div key={product._id}>
+                    <ProductBox {...product} />
+                  </div>
+                ))}
+                {loading && (
+                  [...Array(8)].map((_, index) => (
+                    <div key={`skeleton-${index}`}>
                       <ProductSkeleton />
                     </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2  lg:grid-cols-4 gap-6 mt-20">
-                  {filteredProducts.map((product) => (
-                    <div
-                      key={product._id}
-                    >
-                      <ProductBox {...product} />
-                    </div>
-                  ))}
-                </div>
-              )
-            }
+                  ))
+                )}
+            </div>
 
             {page < pages && (
               <div className="flex justify-center mt-6">
                 <button
-                  onClick={() => setPage(page + 1)}
+                  type="button"
+                  onClick={handleLoadMore}
                   disabled={loading}
                   className="px-6 py-2 bg-black text-white rounded-lg"
                 >
