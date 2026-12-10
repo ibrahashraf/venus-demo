@@ -197,8 +197,8 @@ export default function Products({  }) {
       onClick={onClick}
       className="flex justify-between items-center text-xl  text-neutral-800 px-4 py-3 rounded-sm shadow-sm border-b hover:bg-neutral-100"
     >
+      <ArrowBack className="text-xl" />
       <span>{title}</span>
-      <ArrowForward className="text-xl" />
     </button>
   )
 
@@ -250,14 +250,13 @@ export default function Products({  }) {
                   <div className="flex flex-col gap-4">
                     <FilterButton title={`الأقسام ${selectedCategory ? `(${selectedCategory.name})` : ""}`} onClick={() => setActiveFilter("category")} />
                     <FilterButton title={`المقاس ${selectedSizes.length > 0 ? `(${selectedSizes.length})` : ""}`} onClick={() => setActiveFilter("size")} />
-                    <FilterButton title={`اللون ${selectedColors.length > 0 ? `(${selectedColors.length})` : ""}`} onClick={() => setActiveFilter("color")} />
                   </div>
                 )} 
                 { activeFilter === "category" && (
                     <FilterOverlay title={"Categories"}>
                       {categories.map((category) => (
                         <>
-                          <label key={category._id} className="flex items-center gap-5 text-lg">
+                          {/* <label key={category._id} className="flex items-center gap-5 text-lg">
                             <input 
                               type="checkbox"
                               checked={selectedCategory?._id === category._id}
@@ -271,7 +270,7 @@ export default function Products({  }) {
                               }
                             </div>
                             <span>{category.name}</span>
-                          </label>
+                          </label> */}
                           {category.children.length > 0 && (
                             <>
                               {category.children.map((child) => (
@@ -315,28 +314,6 @@ export default function Products({  }) {
                             }
                           </div>
                           <span>{size}</span>
-                        </label>
-                      ))}
-                    </FilterOverlay>
-                  )
-                }
-                { activeFilter === "color" && (
-                    <FilterOverlay title={"Color"}>
-                      {colors.map((color) => (
-                        <label key={color} className="flex items-center gap-5 text-lg">
-                          <input 
-                            type="checkbox"
-                            checked={selectedColors.includes(color)}
-                            onChange={() => handleColorChange(color)}
-                            className="w-5 h-5"
-                            hidden
-                          />
-                          <div className="w-6 h-6 bg-white border border-neutral-500 rounded-sm p-1">
-                            {selectedColors.includes(color) && 
-                              <div className="bg-accent w-full h-full z-10 rounded-sm"></div>
-                            }
-                          </div>
-                          <span>{color}</span>
                         </label>
                       ))}
                     </FilterOverlay>
