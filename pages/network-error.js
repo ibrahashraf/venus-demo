@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowCounterClockwiseIcon, WifiXIcon} from '@phosphor-icons/react/Refresh';
+import { ArrowCounterClockwiseIcon, WifiXIcon} from '@phosphor-icons/react';
 import Head from "next/head";
 import Button from "@/components/ui/Button";
 
