@@ -79,7 +79,7 @@ This platform provides a full customer lifecycle experience, including product b
 - Material-UI (MUI)
 - Keen Slider
 - React PDF Renderer
-- Lucide React Icons
+- phosphor React Icons
 
 **Backend:**
 - Next.js API Routes

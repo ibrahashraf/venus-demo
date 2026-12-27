@@ -1,5 +1,5 @@
 
-import { ArrowBack } from '@mui/icons-material';
+import { ArrowRightIcon  } from '@phosphor-icons/react';
 import Link from 'next/link';
 import Image from 'next/image';
 import featuredImage from '../../public/assets/featured.png';
@@ -48,7 +48,7 @@ export default function Featured() {
               href="/Products"
               className="inline-flex items-center justify-center py-2 md:py-3 max-md:w-[130px] max-md:text-sm md:px-9 gap-2 rounded-lg bg-accent  font-bold text-white transition hover:opacity-90"
             >
-              <ArrowBack /> تسوق الآن
+              <ArrowRightIcon /> تسوق الآن
             </Link>
           </div>
         </div>
@@ -88,7 +88,7 @@ export default function Featured() {
                    تشكيلة البناتي   
                 </p>
                 <p className= "text-accent">
-                 <ArrowBack />  عرض 
+                 <ArrowRightIcon />  عرض 
                 </p>
               </div>
           </Link>
@@ -105,7 +105,7 @@ export default function Featured() {
                   تشكيلة الأولادي
                 </p>
                  <p className= "text-accent">
-                 <ArrowBack />  عرض 
+                 <ArrowRightIcon />  عرض 
                 </p>
               </div>
           </Link>
@@ -122,7 +122,7 @@ export default function Featured() {
                   تشكيلة المواليد
                 </p>
                  <p className= "text-accent">
-                <ArrowBack />   عرض 
+                <ArrowRightIcon />   عرض 
                 </p>
               </div>
           </Link>

@@ -1,5 +1,5 @@
 import axiosClient from "@/lib/axiosClient";
-import { Instagram, Facebook, Telegram, MusicNote, LocationOn, LocalPhone } from "@mui/icons-material";
+import { InstagramLogoIcon , FacebookLogoIcon , TelegramLogoIcon , TiktokLogoIcon , MapPinIcon , PhoneIcon  } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useState } from "react";
 import { PuffLoader } from "react-spinners";
@@ -97,9 +97,9 @@ export default function Footer() {
                 </div>
                 <div>
                     <ul className="space-y-4 text-md text-right max-sm:text-center text-neutral-500 ">
-                        <li className=" flex gap-1 max-sm:justify-center"> .المنصورة, اخر شارع السجن من شارع عبد السلام عارف<LocationOn sx={{color: "#9ca3af"}} /></li>
-                        <li className=" flex gap-1 max-sm:justify-center">الاسكندرية, العجمي, منتصف شارع البيطاش, اول شارع السماليهي واحد<LocationOn sx={{color: "#9ca3af"}} /></li>
-                        <li className=" flex gap-1 max-sm:justify-center justify-end max-sm:text-[20px]" > 011 47 111 094 <LocalPhone sx={{color: "#9ca3af"}} /></li>
+                        <li className=" flex gap-1 max-sm:justify-center"> .المنصورة, اخر شارع السجن من شارع عبد السلام عارف<MapPinIcon sx={{color: "#9ca3af"}} /></li>
+                        <li className=" flex gap-1 max-sm:justify-center">الاسكندرية, العجمي, منتصف شارع البيطاش, اول شارع السماليهي واحد<MapPinIcon sx={{color: "#9ca3af"}} /></li>
+                        <li className=" flex gap-1 max-sm:justify-center justify-end max-sm:text-[20px]" > 011 47 111 094 <PhoneIcon sx={{color: "#9ca3af"}} /></li>
                     </ul>
                 </div>
                 <div className="lg:mt-10 border-t lg:col-span-5 border-gray-600 p-6 flex flex-col lg:flex-row justify-between items-center text-md text-gray-400">
@@ -107,10 +107,10 @@ export default function Footer() {
                         <p>© {new Date().getFullYear()} Venus Outlet. جميع الحقوق محفوظة.</p>
                     </div>
                     <div className="flex gap-2 mt-4 lg:mt-0">
-                        <a target="_blank" href="https://www.facebook.com/venusegypt2017" className="hover:text-[#1877F2]" aria-label="Facebook"><Facebook fontSize="medium"  /></a>
-                        <a target="_blank" href="https://www.instagram.com/venus.outlet.egypt/" className="hover:text-[#E1306C]"  aria-label="Instagram"><Instagram fontSize="medium" /></a>
-                        <a target="_blank" href="https://t.me/venus_mansoura" className="hover:text-[#0088CC]" aria-label="Telegram"><Telegram fontSize="medium"  /></a>
-                        <a target="_blank" href="https://www.tiktok.com/@venus.outlet" className="hover:text-black" aria-label="TikTok"><MusicNote fontSize="medium"  /></a>
+                        <a target="_blank" href="https://www.facebook.com/venusegypt2017" className="hover:text-[#1877F2]" aria-label="Facebook"><FacebookLogoIcon fontSize="medium"  /></a>
+                        <a target="_blank" href="https://www.instagram.com/venus.outlet.egypt/" className="hover:text-[#E1306C]"  aria-label="Instagram"><InstagramLogoIcon fontSize="medium" /></a>
+                        <a target="_blank" href="https://t.me/venus_mansoura" className="hover:text-[#0088CC]" aria-label="Telegram"><TelegramLogoIcon fontSize="medium"  /></a>
+                        <a target="_blank" href="https://www.tiktok.com/@venus.outlet" className="hover:text-black" aria-label="TikTok"><TiktokLogoIcon fontSize="medium"  /></a>
                     </div>
                 </div>
             </div>

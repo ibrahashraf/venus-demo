@@ -1,6 +1,5 @@
 import Link from "next/link";
-import RefreshIcon from '@mui/icons-material/Refresh';
-import WifiOffIcon from '@mui/icons-material/WifiOff';
+import { ArrowCounterClockwiseIcon, WifiXIcon} from '@phosphor-icons/react/Refresh';
 import Head from "next/head";
 import Button from "@/components/ui/Button";
 
@@ -16,7 +15,7 @@ export default function NetworkError() {
     </Head>
       <div className="flex flex-col items-center justify-center min-h-[calc(100vh-73px)] md:min-h-[calc(100vh-80px)] p-8 text-center">
         
-        <WifiOffIcon className="text-accent mb-4" style={{ fontSize: 60 }} />
+        <WifiXIcon className="text-accent mb-4" style={{ fontSize: 60 }} />
 
         <h1 className="text-4xl font-bold text-accent mb-4">
           خطأ في الشبكة
@@ -31,7 +30,7 @@ export default function NetworkError() {
           onClick={() => window.location.reload()}
           className="  flex items-center gap-2"
         >
-          <RefreshIcon />
+          <ArrowCounterClockwiseIcon  />
           إعادة المحاولة
         </Button>
 

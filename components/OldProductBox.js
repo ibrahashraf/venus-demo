@@ -3,11 +3,8 @@ import { useContext, useState, useEffect, useRef } from "react";
 import { CartContext } from "@/contexts/CartContext";
 import { PromotionDisplayContext } from "@/contexts/PromotionDisplayContext";
 import { WishListContext } from "@/contexts/WishListContext";
-import { ShoppingCart, Trash } from "lucide-react";
 import Link from "next/link";
-import FavoriteIcon from '@mui/icons-material/Favorite';
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import { HeartIcon, ArrowSquareOutIcon, ShoppingCartIcon, TrashIcon   } from '@phosphor-icons/react';
 import { PuffLoader } from "react-spinners";
 import SignInModal from "./modals/SignInModal";
 
@@ -181,7 +178,7 @@ export default function OldProductBox( product ) {
             >
             <div className="text-left p-2">
               <Link href={url} >
-                <OpenInNewIcon sx={{ fontSize: 40 }} className="mr-2 text-neutral-50 bg-primary rounded" />
+                <ArrowSquareOutIcon sx={{ fontSize: 40 }} className="mr-2 text-neutral-50 bg-primary rounded" />
               </Link>
             </div>
             <div className={`flex justify-between h-[13%] relative z-20 transition duration-300
@@ -207,7 +204,7 @@ export default function OldProductBox( product ) {
                     disabled={isAdding}
                     className={`flex items-center justify-center w-4/5 h-full transition bg-accent text-neutral-50 animate-slideUpFade`}
                   >
-                    <Trash size={20} />
+                    <TrashIcon size={20} />
                   </button> 
                 : <div 
                   className="w-4/5 h-full bg-primary text-neutral-50 flex items-center justify-center relative overflow-hidden"
@@ -215,7 +212,7 @@ export default function OldProductBox( product ) {
                   onMouseLeave={() => setTimeout(() => setCartStep("idle"), 300)}
                   onClick={(e) => {cartStep === "idle" && isMobile && setCartStep("size"); e.stopPropagation()}}
                 >
-                  {cartStep === 'idle' && (<ShoppingCart size={20} />)}
+                  {cartStep === 'idle' && (<ShoppingCartIcon size={20} />)}
                   {cartStep === 'size' && (
                     <div 
                       className={`absolute inset-0  flex gap-2 justify-center items-center bg-neutral-300  animate-slideUpFade
@@ -285,9 +282,9 @@ export default function OldProductBox( product ) {
                     data-testid="loader"
                   />
                 ) : inWishlist ? (
-                    <FavoriteIcon size={20} />
+                    <HeartIcon weight="fill" size={20} />
                 ) : (
-                    <FavoriteBorderIcon size={20} />
+                    <HeartIcon size={20} />
                 )}
               </button>
               {showModal && <SignInModal onClose={() => setShowModal(false)} />}

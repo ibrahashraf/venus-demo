@@ -2,7 +2,7 @@ import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import ProductBox from "./ProductBox";
 import { useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react"; 
+import { CaretLeftIcon , CaretRightIcon  } from "@phosphor-icons/react"; 
 
 export default function ProductsSlider({ products }) {
   const sliderRef = useRef(null);
@@ -31,13 +31,13 @@ export default function ProductsSlider({ products }) {
           onClick={() => instanceRef.current?.prev()}
           className="absolute text-white  left-3 top-1/2 -translate-y-1/2  z-10 bg-primary/50   rounded-full p-3 shadow-md "
         >
-          <ChevronLeft fontSize="large"  />
+          <CaretLeftIcon fontSize="large"  />
         </button>
         <button
           onClick={() => instanceRef.current?.next()}
           className="absolute  text-white right-3 top-1/2 -translate-y-1/2  z-10 bg-primary/50  rounded-full p-3 shadow-md "
         >
-          <ChevronRight fontSize="large"  />
+          <CaretRightIcon fontSize="large"  />
         </button>
       <div className="relative">
         <div ref={sliderContainerRef} className="keen-slider">

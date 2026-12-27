@@ -1,8 +1,7 @@
 import { createPortal } from "react-dom";
 import { useSession, signOut } from "next-auth/react";
 import { useRef, useState } from "react";
-import { Close } from "@mui/icons-material";
-import LogoutIcon from '@mui/icons-material/Logout';
+import { SignOutIcon, XIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import DeleteUserModal from "./DeleteUserModal";
 import ShippingFormModal from "./ShippingFormModal";
@@ -37,7 +36,7 @@ export default function UserModal({ onClose }) {
                     <button
                         onClick={() => onClose()} 
                     >
-                        <Close className=" text-primary text-4xl " />
+                        <XIcon className=" text-primary text-4xl " />
                     </button>
                     <div className="text-2xl font-bold bg-neutral-50 absolute top-4 left-1/2 transform -translate-x-1/2 text-accent">{session.user.name}</div>
                     <div />
@@ -70,7 +69,7 @@ export default function UserModal({ onClose }) {
                         onClick={() => handleSignOut()}
                         
                     >
-                        تسجيل الخروج <LogoutIcon />
+                        تسجيل الخروج <SignOutIcon />
                     </button>
                 </div>
             </div>

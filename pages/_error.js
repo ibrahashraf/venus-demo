@@ -1,5 +1,5 @@
 import Link from "next/link";
-import RefreshIcon from '@mui/icons-material/Refresh';
+import { ArrowCounterClockwiseIcon } from '@phosphor-icons/react';
 import Button from "@/components/ui/Button";
 
 export default function Error({ statusCode }) {
@@ -19,7 +19,7 @@ export default function Error({ statusCode }) {
                 className=""
             >
                 حاول مرة أخرى
-                <RefreshIcon className="mr-2" />
+                <ArrowCounterClockwiseIcon className="mr-2" />
             </Button>
             <Link href="/">
                 <Button variant="primary" className=" mt-4">

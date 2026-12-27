@@ -1,7 +1,7 @@
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import { useRef } from "react";
-import { Star, ChevronLeft, ChevronRight } from "@mui/icons-material";
+import { StarIcon, CaretCircleDoubleLeftIcon, CaretCircleDoubleRightIcon  } from "@phosphor-icons/react";
 
 export default function TestimonialSlider({ testimonials }) {
   const sliderRef = useRef(null);
@@ -20,13 +20,13 @@ export default function TestimonialSlider({ testimonials }) {
         onClick={() => instanceRef.current?.prev()}
         className="absolute left-[20%] max-sm:-bottom-10 sm:left-6 sm:top-1/2 -translate-y-1/2 z-10 rounded-full p-3 shadow-sm bg-primary/50 "
       >
-        <ChevronLeft fontSize="large" />
+        <CaretCircleDoubleLeftIcon fontSize="large" />
       </button>
       <button
         onClick={() => instanceRef.current?.next()}
         className="absolute right-[20%] max-sm:-bottom-10 sm:right-6 sm:top-1/2 -translate-y-1/2 z-10 rounded-full p-3 shadow-sm bg-primary/50 "
       >
-        <ChevronRight fontSize="large" />
+        <CaretCircleDoubleRightIcon fontSize="large" />
       </button>
 
       {/* Slider */}
@@ -37,7 +37,7 @@ export default function TestimonialSlider({ testimonials }) {
               {/* Stars */}
               <div className="flex justify-center mb-6">
                 {Array.from({ length: 5 }).map((_, idx) => (
-                  <Star
+                  <StarIcon
                     key={idx}
                     fontSize="large"
                     className={

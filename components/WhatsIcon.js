@@ -1,5 +1,4 @@
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import { Close } from '@mui/icons-material';
+import { WhatsappLogoIcon, XIcon } from '@phosphor-icons/react';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 
@@ -37,7 +36,7 @@ export default function WhatsAppButton() {
               fontSize: "16px",
             }}
           >
-            <WhatsAppIcon sx={{ fontSize: 36  }} className=' rounded-full p-0.5 mr-1' />
+            <WhatsappLogoIcon sx={{ fontSize: 36  }} className=' rounded-full p-0.5 mr-1' />
               راسلنا على واتساب
           </a>
         </div>
@@ -50,7 +49,7 @@ export default function WhatsAppButton() {
               }
               aria-label="الدردشة على واتساب"
             >
-              { isOpen ? (<Close fontSize='large' className='text-[35px] sm:text-[60px]' />) : (<WhatsAppIcon fontSize='large' className='text-[35px] sm:text-[60px]' />)}
+              { isOpen ? (<XIcon fontSize='large' className='text-[35px] sm:text-[60px]' />) : (<WhatsappLogoIcon fontSize='large' className='text-[35px] sm:text-[60px]' />)}
             </button>
     </div>
   );

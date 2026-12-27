@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { event } from "@/lib/gtag";
 import { useContext } from "react";
 import { CartContext } from "@/contexts/CartContext";
-import { Edit, Lock } from "@mui/icons-material";
+import { PencilSimpleLineIcon  } from "@phosphor-icons/react";
 import ErrorBoundary from "../ErrorBoundary";
 import axiosClient from "@/lib/axiosClient";
 import { PuffLoader } from "react-spinners";
@@ -154,7 +154,7 @@ export default function CartSecondStep( {
               className=" text-blue-600 absolute top-4 left-4"
               onClick={() => setEditMode(true)}
             >
-             <Edit fontSize="small" /> تعديل 
+             <PencilSimpleLineIcon fontSize="small" /> تعديل 
             </button>
           </div>
         ) : (

@@ -1,6 +1,6 @@
 // components/ErrorBoundary.js
 import React from "react";
-import RefreshIcon from "@mui/icons-material/Refresh";
+import { ArrowClockwiseIcon } from "@phosphor-icons/react";
 import Button from "./ui/Button";
 
 export default class ErrorBoundary extends React.Component {
@@ -37,7 +37,7 @@ export default class ErrorBoundary extends React.Component {
                 className=" px-4 py-2   transition flex items-center justify-center"
             >
                 إعادة المحاولة
-                <RefreshIcon className="ml-2" />
+                <ArrowClockwiseIcon className="ml-2" />
             </Button>
             </div>
         );

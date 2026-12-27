@@ -1,7 +1,7 @@
 import { useKeenSlider } from "keen-slider/react"
 import { useEffect } from "react"
 import Image from "next/image"
-import { Close, KeyboardArrowLeft, KeyboardArrowRight } from "@mui/icons-material"
+import { XIcon, CaretLeftIcon   , CaretRightIcon  } from "@phosphor-icons/react"
 
 export default function CarouselModal({ images, alt, initialIndex = 0, onClose }) {
   const [sliderRef, instanceRef] = useKeenSlider({
@@ -31,7 +31,7 @@ export default function CarouselModal({ images, alt, initialIndex = 0, onClose }
         {/* Close Button */}
         <div className="absolute top-4 right-4 text-white z-50">
             <button onClick={onClose}>
-            <Close fontSize="large" />
+            <XIcon fontSize="large" />
             </button>
         </div>
         <div className="relative w-[90%] sm:w-[500px] rounded-sm overflow-hidden">
@@ -40,7 +40,7 @@ export default function CarouselModal({ images, alt, initialIndex = 0, onClose }
                 onClick={handlePrev}
                 className="absolute -left-3 sm:left-0 top-1/2 -translate-y-1/2 text-white z-50 hover:text-gray-300"
             >
-                <KeyboardArrowLeft fontSize="large" />
+                <CaretLeftIcon fontSize="large" />
             </button>
 
             {/* Right Arrow */}
@@ -48,7 +48,7 @@ export default function CarouselModal({ images, alt, initialIndex = 0, onClose }
                 onClick={handleNext}
                 className="absolute -right-3 sm:right-0 top-1/2 -translate-y-1/2 text-white z-50 hover:text-gray-300"
             >
-                <KeyboardArrowRight fontSize="large" />
+                <CaretRightIcon  fontSize="large" />
             </button>
 
             {/* Image Carousel */}

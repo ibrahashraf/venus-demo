@@ -1,6 +1,5 @@
 import React, { useContext, useState } from 'react'
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import DeleteIcon from '@mui/icons-material/Delete';
+import { ArrowSquareOutIcon, TrashIcon} from '@phosphor-icons/react'
 import Image from "next/image";
 import Link from "next/link";
 import { CartContext } from '@/contexts/CartContext';
@@ -101,7 +100,7 @@ export default function CartItems({ products }) {
                   >
                     {loadingKey === `${productId}-${cartItem.selectedColor}-${cartItem.selectedSize}-dec`
                       ? <PuffLoader color="#111111" size={23} />
-                      : cartItem.quantity > 1 ? '-' : <DeleteIcon fontSize="small" />
+                      : cartItem.quantity > 1 ? '-' : <TrashIcon fontSize="small" />
                     }
                   </button>
                   <span className="px-4">{cartItem.quantity || 1}</span>
@@ -118,7 +117,7 @@ export default function CartItems({ products }) {
               </div>
 
               <Link href={`/product/${productId}`} className="text-blue-500 hover:text-blue-700 mt-2 inline-flex items-center gap-1">
-                <OpenInNewIcon fontSize="small" />
+                <ArrowSquareOutIcon fontSize="small" />
                 عرض المنتج
               </Link>
             </div>

@@ -3,8 +3,7 @@ import { useRouter } from "next/router";
 import { CartContext } from "@/contexts/CartContext";
 import { WishListContext } from "@/contexts/WishListContext";
 import { PromotionDisplayContext } from "@/contexts/PromotionDisplayContext";
-import FavoriteIcon from '@mui/icons-material/Favorite';
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import { HeartIcon } from '@phosphor-icons/react';
 import { event } from "@/lib/gtag";
 import SignInModal from "@/components/modals/SignInModal";
 import ImageCarousel from "@/components/ImageCarousel";
@@ -361,11 +360,11 @@ export default function ProductPage() {
                         <span className="text-sm ">... جاري التحميل</span>
                       ) : inWishlist ? (
                         <span className="text-md flex items-center gap-2">
-                          <FavoriteIcon fontSize="small" /> إزالة من المفضلة
+                          <HeartIcon weight="fill" fontSize="small" /> إزالة من المفضلة
                         </span>
                       ) : (
                         <span className="text-md flex items-center gap-2">
-                          <FavoriteBorderIcon fontSize="small" /> إضافة إلى المفضلة
+                          <HeartIcon  fontSize="small" /> إضافة إلى المفضلة
                         </span>
                       )}
                     </button>

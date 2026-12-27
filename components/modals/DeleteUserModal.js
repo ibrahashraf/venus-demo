@@ -1,5 +1,5 @@
 import axiosClient from "@/lib/axiosClient";
-import { Close } from "@mui/icons-material";
+import { XIcon } from "@phosphor-icons/react";
 import { useSession, signOut } from "next-auth/react";
 import { useState } from "react";
 import { createPortal } from "react-dom";
@@ -34,7 +34,7 @@ export default function DeleteUserModal({ onClose }) {
     >
       <div className="bg-white p-10 rounded-sm shadow-lg w-full max-w-md relative" >
         <button onClick={onClose} className="absolute top-3 left-3 text-gray-500 hover:text-black">
-          <Close />
+          <XIcon />
         </button>
         <h2 className="text-2xl text-center font-bold">تأكيد حذف الحساب</h2>
         <p className="text-center text-gray-600">

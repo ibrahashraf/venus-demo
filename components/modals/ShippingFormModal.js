@@ -1,5 +1,5 @@
 import { createPortal } from "react-dom";
-import { Close } from "@mui/icons-material";
+import { XIcon } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import axiosClient from "@/lib/axiosClient";
 import Button from "../ui/Button";
@@ -82,7 +82,7 @@ export default function ShippingFormModal({ onClose }) {
                     onClick={onClose}
                     className="absolute top-3 left-3 text-gray-500 hover:text-black"
                 >
-                    <Close />
+                    <XIcon />
                 </button>
 
                 <h2 className="text-xl font-semibold mb-4">بيانات الشحن</h2>

@@ -1,7 +1,7 @@
 import { useKeenSlider } from 'keen-slider/react'
 import { useState } from 'react'
 import Image from 'next/image'
-import { KeyboardArrowLeft, KeyboardArrowRight } from '@mui/icons-material'
+import { CaretLeftIcon , CaretRightIcon  } from '@phosphor-icons/react'
 import CarouselModal from './modals/CarouselModal'
 import 'keen-slider/keen-slider.min.css'
 
@@ -49,7 +49,7 @@ export default function ImageCarousel({ images = [], alt = '' }) {
               onClick={scrollPrev}
               className="absolute top-1/2 left-0  -translate-y-1/2  z-10 text-white hover:text-black bg-primary/50   rounded-full p-0.5 shadow-md"
             >
-              <KeyboardArrowLeft fontSize="large" />
+              <CaretLeftIcon  fontSize="large" />
             </button>
 
             {/* Next */}
@@ -57,7 +57,7 @@ export default function ImageCarousel({ images = [], alt = '' }) {
               onClick={scrollNext}
               className="absolute top-1/2 right-0  -translate-y-1/2  z-10 text-white hover:text-black bg-primary/50   rounded-full p-0.5 shadow-md"
             >
-              <KeyboardArrowRight fontSize="large" />
+              <CaretRightIcon  fontSize="large" />
             </button>
           </>
         )}

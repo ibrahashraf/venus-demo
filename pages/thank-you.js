@@ -4,14 +4,14 @@ import Link from "next/link";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import axiosClient from "@/lib/axiosClient";
-// import {
-//   CheckCircle,
-//   Package,
-//   MapPin,
-//   CreditCard,
-//   Phone,
-//   ShoppingBag,
-// } from "@mui/icons-material";
+import {
+  CheckCircleIcon ,
+  PackageIcon ,
+  MapPinIcon ,
+  CreditCardIcon ,
+  PhoneIcon ,
+  ShoppingBagIcon ,
+} from "@phosphor-icons/react";
 
 export default function ThankYouPage() {
   const [order, setOrder] = useState(null);
@@ -109,10 +109,10 @@ export default function ThankYouPage() {
 
             {/* Success Header */}
             <div className="text-center space-y-3">
-              {/* <CheckCircle
+              <CheckCircleIcon
                 className="text-green-600"
                 style={{ fontSize: 64 }}
-              /> */}
+              />
 
               <h1 className="text-3xl font-bold">
                 شكراً لطلبك!
@@ -142,7 +142,7 @@ export default function ThankYouPage() {
             {/* Products */}
             <div className="bg-secondary border rounded-sm p-5 space-y-5">
               <div className="flex items-center gap-2 border-b pb-4">
-                {/* <ShoppingBag /> */}
+                <ShoppingBagIcon />
                 <h2 className="text-xl font-bold">
                   تفاصيل الطلب
                 </h2>
@@ -216,7 +216,7 @@ export default function ThankYouPage() {
               </h2>
 
               <div className="flex items-start gap-3">
-                {/* <Package className="text-gray-500" /> */}
+                <PackageIcon className="text-gray-500" />
                 <div>
                   <p className="font-semibold">{order.name}</p>
                   <p className="text-sm text-gray-600">
@@ -226,14 +226,14 @@ export default function ThankYouPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                {/* <MapPin className="text-gray-500" /> */}
+                <MapPinIcon className="text-gray-500" />
                 <p className="text-gray-600">
                   {order.address}, {order.city}, {order.governorate}
                 </p>
               </div>
 
               <div className="flex items-center gap-3">
-                {/* <CreditCard className="text-gray-500" /> */}
+                <CreditCardIcon className="text-gray-500" />
                 <p>
                   {order.paymentMethod === "Pay on Delivery"
                     ? "الدفع عند الاستلام"

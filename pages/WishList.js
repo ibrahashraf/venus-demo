@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { WishListContext } from "@/contexts/WishListContext";
 import { useSession } from "next-auth/react";
-import { HeartOff } from "lucide-react";
+import { HeartHalfIcon  } from "@phosphor-icons/react";
 import { PuffLoader } from "react-spinners";
 import ProductBox from "@/components/ProductBox";
 import Link from "next/link";
@@ -34,7 +34,7 @@ export default function WishListPage() {
                     <main className="max-w-7xl mx-auto px-4 py-8 min-h-[60vh]">
                         <h1 className="text-3xl font-bold text-center mb-8">المفضلة</h1>
                         <div className="flex flex-col items-center justify-center text-gray-500 mt-12">
-                            <HeartOff className="w-16 h-16 mb-4" />
+                            <HeartHalfIcon className="w-16 h-16 mb-4" />
                             <p className="text-lg">يرجى تسجيل الدخول لعرض قائمة المفضلة.</p>
                         </div>
                     </main>
@@ -50,7 +50,7 @@ export default function WishListPage() {
                         </div>
                         ) : wishlist.length === 0 ? (
                         <div className="flex flex-col items-center justify-center gap-4 text-gray-500 mt-12">
-                            <HeartOff className="w-16 h-16 mb-4" />
+                            <HeartHalfIcon className="w-16 h-16 mb-4" />
                             <p className="text-lg">لا توجد منتجات في المفضلة.</p>
                             <Link href="/Products" className="text-primary  rounded-sm px-5 py-2 mt-4 border border-primary hover:bg-primary hover:text-neutral-50 transition">تصفح المتجر</Link>
                         </div>

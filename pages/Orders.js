@@ -8,13 +8,13 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import axiosClient from "@/lib/axiosClient";
 import Head from "next/head";
 import {
-  ExpandMore,
-  ShoppingBag,
-  Place,
-  CreditCard,
-  Receipt,
-  CalendarToday,
-} from "@mui/icons-material";
+  CaretDownIcon ,
+  ShoppingBagIcon ,
+  TruckIcon ,
+  CreditCardIcon ,
+  ReceiptIcon ,
+  CalendarDotsIcon ,
+} from "@phosphor-icons/react";
 
 export default function OrdersPage() {
   const { status } = useSession();
@@ -123,7 +123,7 @@ export default function OrdersPage() {
 
           {/* Page Header */}
           <div className="text-center mb-10">
-            <ShoppingBag
+            <ShoppingBagIcon
               className="text-gray-500 mb-3"
               style={{ fontSize: 40 }}
             />
@@ -169,7 +169,7 @@ export default function OrdersPage() {
           {/* Empty Orders */}
           {!loading && !error && orders.length === 0 && (
             <div className="text-center border rounded-sm p-10 space-y-4">
-              <ShoppingBag
+              <ShoppingBagIcon
                 className="text-gray-400"
                 style={{ fontSize: 48 }}
               />
@@ -228,7 +228,7 @@ export default function OrdersPage() {
                           </div>
 
                           <div className="flex items-center gap-1 text-sm text-gray-500">
-                            <CalendarToday style={{ fontSize: 14 }} />
+                            <CalendarDotsIcon style={{ fontSize: 14 }} />
                             <span dir="ltr">
                               {formatDate(order.createdAt)}
                             </span>
@@ -245,7 +245,7 @@ export default function OrdersPage() {
                             التفاصيل
                           </span>
 
-                          <ExpandMore
+                          <CaretDownIcon
                             className="transition-transform duration-200 group-open:rotate-180"
                           />
                         </div>
@@ -260,7 +260,7 @@ export default function OrdersPage() {
                       <section className="space-y-4">
 
                         <h3 className="font-bold flex items-center gap-2">
-                          <ShoppingBag fontSize="small" />
+                          <ShoppingBagIcon fontSize="small" />
                           المنتجات
                         </h3>
 
@@ -297,7 +297,7 @@ export default function OrdersPage() {
                       <section className="border-y py-4 space-y-3">
 
                         <h3 className="font-bold flex items-center gap-2 mb-3">
-                          <Receipt fontSize="small" />
+                          <ReceiptIcon fontSize="small" />
                           ملخص الفاتورة
                         </h3>
 
@@ -329,7 +329,7 @@ export default function OrdersPage() {
                       <section className="space-y-3">
 
                         <h3 className="font-bold flex items-center gap-2">
-                          <Place fontSize="small" />
+                          <TruckIcon fontSize="small" />
                           بيانات التوصيل
                         </h3>
 
@@ -356,7 +356,7 @@ export default function OrdersPage() {
                       <section className="space-y-3">
 
                         <h3 className="font-bold flex items-center gap-2">
-                          <CreditCard fontSize="small" />
+                          <CreditCardIcon fontSize="small" />
                           معلومات الدفع
                         </h3>
 

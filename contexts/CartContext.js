@@ -3,9 +3,9 @@ import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import { event } from "@/lib/gtag";
 import axiosClient from "@/lib/axiosClient";
-import { ShoppingCart } from "@mui/icons-material";
+import { ShoppingCartIcon } from "@phosphor-icons/react";
 import Link from "next/link";
-import {trackMetaEvent} from "@/lib/MetaPixel";
+import {trackMetaEvent} from "@/lib/metaPixel";
 
 export const CartContext = createContext({
   cart: [],
@@ -146,7 +146,7 @@ export function CartContextProvider({ children }) {
           <div className="flex flex-col gap-4 justify-center items-center w-full">
             <div>تمت إضافة المنتج الى سلة التسوق</div>
             <Link href="/Cart" className="w-full border border-accent text-accent hover:bg-accent hover:text-white transition text-center py-2">
-              عرض السلة <ShoppingCart sx={{ fontSize: "16px" }} />
+              عرض السلة <ShoppingCartIcon sx={{ fontSize: "16px" }} />
             </Link>
           </div>
         );
@@ -200,7 +200,7 @@ export function CartContextProvider({ children }) {
         <div className="flex flex-col gap-4 justify-center items-center w-full">
           <div>تمت إضافة المنتج الى سلة التسوق</div>
           <Link href="/Cart" className="w-full border border-accent text-accent hover:bg-accent hover:text-white transition text-center py-2">
-            عرض السلة <ShoppingCart sx={{ fontSize: "16px" }} />
+            عرض السلة <ShoppingCartIcon sx={{ fontSize: "16px" }} />
           </Link>
         </div>,
         { pauseOnHover: false }

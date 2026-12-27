@@ -1,5 +1,5 @@
 import ProductBox from "@/components/ProductBox";
-import { ArrowForward, ArrowBack, Close, FilterList, Sort } from "@mui/icons-material";
+import { ArrowRightIcon , XIcon, FadersHorizontalIcon , SortAscendingIcon  } from "@phosphor-icons/react";
 import {  useEffect, useRef, useState } from "react";
 import ReactSlider from 'react-slider';
 import { useRouter } from "next/router";
@@ -204,7 +204,7 @@ export default function Products({  }) {
       onClick={onClick}
       className="flex justify-between items-center text-xl  text-neutral-800 px-4 py-3 rounded-sm shadow-sm border-b hover:bg-neutral-100"
     >
-      <ArrowBack className="text-xl" />
+      <ArrowRightIcon className="text-xl" />
       <span>{title}</span>
     </button>
   )
@@ -238,7 +238,7 @@ export default function Products({  }) {
               <div className="flex items-center justify-between p-4 ">
                 <button onClick={() => setActiveFilter(null)}>
                   {activeFilter !== null && (
-                    <ArrowBack className="text-3xl" />
+                    <ArrowRightIcon className="text-3xl" />
                   )}
                 </button>
                 <h2 className="text-2xl font-bold">
@@ -249,7 +249,7 @@ export default function Products({  }) {
                   {activeFilter === "price" && "السعر"}
                 </h2>
                 <button onClick={() => {setOpenFilters(false); setActiveFilter(null);}}>
-                  <Close className="text-4xl" />
+                  <XIcon className="text-4xl" />
                 </button>
               </div>
               <div className="flex flex-col gap-6   p-6 w-full ">
@@ -372,7 +372,7 @@ export default function Products({  }) {
                     ref={sortButtonRef}
                   >
                     ترتيب حسب
-                    <Sort />
+                    <SortAscendingIcon />
                   </button>
                   {openSort && (
                     <div ref={sortRef} className="absolute top-16 left-0 w-60 z-30  flex flex-col  bg-white text-black shadow-lg rounded-sm border ">
@@ -405,7 +405,7 @@ export default function Products({  }) {
                   {  selectedSizes.length + selectedColors.length + Boolean(selectedCategory) > 0 && (
                     ` ( ${ selectedSizes.length + selectedColors.length + Boolean(selectedCategory)} )`
                   )}
-                  <FilterList />
+                  <FadersHorizontalIcon />
                 </button>
               </div>
               {/* breadcrumbs */}

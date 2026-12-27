@@ -1,20 +1,20 @@
 import { useState } from 'react';
 import {
-  Phone as PhoneIcon,
-  WhatsApp as WhatsAppIcon,
-  Email as EmailIcon,
-  Facebook as FacebookIcon,
-  Instagram as InstagramIcon,
-  Telegram as TelegramIcon,
-  MusicNote as MusicNoteIcon,
-  LocationOn as LocationOnIcon,
-  ContentCopy as ContentCopyIcon,
-  CheckCircle as CheckCircleIcon,
-  DoneAll as DoneAllIcon,
-  LocalGroceryStore as LocalGroceryStoreIcon,
-} from '@mui/icons-material';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+  PhoneIcon,
+  WhatsappLogoIcon ,
+  EnvelopeSimpleIcon ,
+  FacebookLogoIcon ,
+  InstagramLogoIcon ,
+  TelegramLogoIcon ,
+  TiktokLogoIcon ,
+  MapPinIcon ,
+  CopySimpleIcon ,
+  CheckCircleIcon ,
+  ChecksIcon ,
+  ShoppingCartIcon ,
+  CaretDownIcon,
+  CaretUpIcon 
+} from '@phosphor-icons/react';
 import Head from 'next/head';
 import { PuffLoader } from 'react-spinners';
 import { toast } from 'sonner';
@@ -76,7 +76,7 @@ export default function ContactPage() {
             <LinkPhoneWithCopy phone="+20 11 47111094" />
             <LinkPhoneWithCopy phone="+20 50 2385877" />
             <LinkButton
-              icon={<WhatsAppIcon className="text-green-500" />}
+              icon={<WhatsappLogoIcon className="text-green-500" />}
               label="Chat with us on WhatsApp"
               href="https://wa.me/201147111094"
             />
@@ -99,32 +99,32 @@ export default function ContactPage() {
               </form>
             </div>
             <LinkButton
-              icon={<LocalGroceryStoreIcon sx={{ fontSize: 30 }} className="text-red-500" />}
+              icon={<ShoppingCartIcon sx={{ fontSize: 30 }} className="text-red-500" />}
               label="Shopping Online"
               href="/"
             />
             <LinkButton
-              icon={<FacebookIcon className="text-blue-800" />}
+              icon={<FacebookLogoIcon className="text-blue-800" />}
               label="فيسبوك"
               href="https://www.facebook.com/venusegypt2017"
             />
             <LinkButton
-              icon={<InstagramIcon className="text-pink-500" />}
+              icon={<InstagramLogoIcon className="text-pink-500" />}
               label="انستجرام"
               href="https://www.instagram.com/venus.outlet.egypt"
             />
             <LinkButton
-              icon={<TelegramIcon className="text-blue-400" />}
+              icon={<TelegramLogoIcon className="text-blue-400" />}
               label="تليجرام"
               href="https://t.me/venus_mansoura"
             />
             <LinkButton
-              icon={<MusicNoteIcon className="text-black" />}
+              icon={<TiktokLogoIcon className="text-black" />}
               label="تيك توك"
               href="https://www.tiktok.com/@venus.outlet"
             />
             <LinkButton
-              icon={<EmailIcon className="text-red-500" />}
+              icon={<EnvelopeSimpleIcon className="text-red-500" />}
               label="support@venusoutlet.net"
               href="mailto:support@venusoutlet.net"
             />
@@ -141,14 +141,14 @@ export default function ContactPage() {
             </button>
 
             <ExpandableAddressButton
-              icon={<LocationOnIcon className="text-purple-600" />}
+              icon={<MapPinIcon className="text-purple-600" />}
               label="Mansoura Branch"
               address="شارع السجن من شارع عبد السلام عارف من ناحيه مستشفى العرب"
               mapLink="https://maps.app.goo.gl/H3Nu1c9jMHroNZzq7"
               iframe={`<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3418.589655770775!2d31.38682958350123!3d31.03768040853047!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f79dc597e897b7%3A0xad959dc5eb2c0ea9!2sVenus%20Outlet!5e0!3m2!1sen!2seg!4v1746143714721!5m2!1sen!2seg" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`}
             />
             <ExpandableAddressButton
-              icon={<LocationOnIcon className="text-purple-600" />}
+              icon={<MapPinIcon className="text-purple-600" />}
               label="Alexandria Branch"
               address="العجمي منتصف شارع البيطاش اول شارع السماليهي واحد"
               mapLink="https://maps.app.goo.gl/7oaHxwSdeapz3tBBA"
@@ -232,9 +232,9 @@ function LinkPhoneWithCopy({ phone }) {
         title="نسخ الرقم"
       >
         {copied ? (
-            <DoneAllIcon fontSize="small" color='green' />
+            <ChecksIcon fontSize="small" color='green' />
         ) : (
-          <ContentCopyIcon fontSize="small" />
+          <CopySimpleIcon fontSize="small" />
         )}
       </button>
     </a>
@@ -259,7 +259,7 @@ function ExpandableAddressButton({ icon, label, address, mapLink, iframe }) {
           <div className="text-2xl">{icon}</div>
           <span>{label}</span>
         </div>
-        {expanded ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
+        {expanded ? <CaretUpIcon fontSize="small" /> : <CaretDownIcon fontSize="small" />}
       </button>
 
       {expanded && (

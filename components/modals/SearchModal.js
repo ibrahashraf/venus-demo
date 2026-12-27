@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Close, Search } from "@mui/icons-material";
+import { XIcon, MagnifyingGlassIcon  } from "@phosphor-icons/react";
 import ProductBox from "../ProductBox";
 import ProductSkeleton from "../ProductSkeleton";
 import axiosClient from "@/lib/axiosClient";
@@ -77,9 +77,9 @@ export default function SearchModal({ onClose }) {
             onClick={onClose}
             
           >
-            <Close className=" text-primary text-4xl " />
+            <XIcon className=" text-primary text-4xl " />
           </button>
-          <Search className="absolute top-4 right-4 text-neutral-500 text-2xl z-10"  />
+          <MagnifyingGlassIcon className="absolute top-4 right-4 text-neutral-500 text-2xl z-10"  />
           <input
             type="text"
             placeholder="بحث..."
@@ -92,7 +92,7 @@ export default function SearchModal({ onClose }) {
               onClick={() => {setSearchTerm("");}}
               
             >
-              <Close className=" absolute top-4 right-16 text-neutral-700 text-2xl z-10 " />
+              <XIcon className=" absolute top-4 right-16 text-neutral-700 text-2xl z-10 " />
             </button>
           )}
         </div>

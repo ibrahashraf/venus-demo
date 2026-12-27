@@ -3,7 +3,7 @@ import Link from 'next/link';
 import React, { useContext, useState, useRef, useEffect } from 'react';
 import { CartContext } from '@/contexts/CartContext';
 import { WishListContext } from "@/contexts/WishListContext";
-import { Menu, Close, ShoppingCart, FavoriteBorder, Person, Search, Login } from '@mui/icons-material';
+import { ListIcon , XIcon  , ShoppingCartIcon , HeartIcon , UserGearIcon , MagnifyingGlassIcon , SignInIcon  } from '@phosphor-icons/react';
 import SignInModal from '@/components/modals/SignInModal';
 import SearchModal from '@/components/modals/SearchModal';
 import UserModal from "@/components/modals/UserModal";
@@ -121,7 +121,7 @@ export default function Header() {
             className={"md:hidden z-50 "}
             aria-label={"فتح القائمة"}
           >
-            {mobileMenuOpen ? <Close fontSize="medium"  className={'text-neutral-200 animate-rotateIn'} /> : <Menu fontSize="medium"  className={isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'} /> }
+            {mobileMenuOpen ? <XIcon className={'text-neutral-200 animate-rotateIn'} /> : <ListIcon className={isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'} /> }
           </button>
           {/* Desktop User Menu */}
           <div className=" items-center gap-4 relative" ref={dropdownRef}>
@@ -131,7 +131,7 @@ export default function Header() {
                   onClick={() => setShowUser(!showUser)}
                   className="relative group"
                 >
-                  <Person
+                  <UserGearIcon
                   fontSize='medium'
                   className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`}
                 />
@@ -142,7 +142,7 @@ export default function Header() {
                 onClick={() => router.push('/signin')}
                 className='relative group'
               >
-                <Person
+                <SignInIcon
                   fontSize='medium'
                   className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`}
                 />
@@ -152,7 +152,7 @@ export default function Header() {
           
           {/* Cart */}
           <Link href="/Cart" className="relative group">
-            <ShoppingCart fontSize="medium" className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`} />
+            <ShoppingCartIcon fontSize="medium" className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`} />
             {cart.length > 0 && (
               <span
                 className={`absolute -top-2 -right-2 bg-accent text-white rounded-full w-5 h-5 flex items-center justify-center text-xs ${
@@ -165,7 +165,7 @@ export default function Header() {
           </Link>
           {/* Wishlist */}
           <Link href="/WishList" className="relative group">
-            <FavoriteBorder fontSize="medium" className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`} />
+            <HeartIcon fontSize="medium" className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`} />
             {wishlist.length > 0 && (
               <span
                 className={"absolute -top-2 -right-2 bg-accent text-white rounded-full w-5 h-5 flex items-center justify-center text-xs"}
@@ -179,7 +179,7 @@ export default function Header() {
             className='relative group'
             onClick={() => setShowSearch(true)}
           >
-            <Search
+            <MagnifyingGlassIcon
               fontSize='medium'
               className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`}
             />
@@ -280,7 +280,7 @@ export default function Header() {
                 className="pl-8"
               >
                 تسجيل الدخول
-                <Login className="text-3xl mr-2" />
+                <SignInIcon className="text-3xl mr-2" />
               </button>
             )}
           </div>

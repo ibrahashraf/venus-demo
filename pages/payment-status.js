@@ -1,9 +1,7 @@
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
-import HighlightOffIcon from "@mui/icons-material/HighlightOff";
-import HourglassEmptyIcon from "@mui/icons-material/HourglassEmpty";
+import {CheckCircleIcon,FileXIcon, HourglassHighIcon   }  from "@phosphor-icons/react";
 import Head from "next/head";
 import Link from "next/link";
 import TestimonialModal from "@/components/modals/TestimonialModal";
@@ -27,17 +25,17 @@ export default function PaymentStatus() {
   const statusDetails = {
     loading: {
       message: "جاري التحقق من الدفع...",
-      icon: <HourglassEmptyIcon className="text-gray-500" style={{ fontSize: 64 }} />,
+      icon: <HourglassHighIcon className="text-gray-500" style={{ fontSize: 64 }} />,
       color: "text-gray-500",
     },
     success: {
       message: "تم الدفع بنجاح، سنتواصل معك قريباً. شكراً لطلبك!",
-      icon: <CheckCircleOutlineIcon className="text-green-500" style={{ fontSize: 64 }} />,
+      icon: <CheckCircleIcon className="text-green-500" style={{ fontSize: 64 }} />,
       color: "text-green-600",
     },
     error: {
       message: "فشل الدفع. يرجى المحاولة مرة أخرى.",
-      icon: <HighlightOffIcon className="text-red-500" style={{ fontSize: 64 }} />,
+      icon: <FileXIcon  className="text-red-500" style={{ fontSize: 64 }} />,
       color: "text-red-600",
     },
   };

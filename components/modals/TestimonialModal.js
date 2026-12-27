@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { createPortal } from "react-dom";
-import { Close, Star } from "@mui/icons-material";
+import { XIcon, StarIcon  } from "@phosphor-icons/react";
 import { useRouter } from "next/router";
 import axiosClient from "@/lib/axiosClient";
 import Button from "../ui/Button";
@@ -67,14 +67,14 @@ export default function TestimonialModal( { isOpen, onClose }) {
     >
         <div className="bg-white p-10 rounded-sm shadow-lg w-full max-w-md relative" >
             <button onClick={onClose} className="absolute top-3 right-3 text-gray-500 hover:text-black">
-                <Close />
+                <XIcon />
             </button>
             <h2 className="text-xl text-center font-bold">ما رأيك في تجربتك معنا؟</h2>
             <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-4 bg-white rounded shadow-md">
                 <div className="flex flex-col mb-4 items-center">
                     <div className="flex gap-1">
                         {[1, 2, 3, 4, 5].map((star) => (
-                        <Star
+                        <StarIcon
                             key={star}
                             onClick={() => setRating(star)}
                             style={{
