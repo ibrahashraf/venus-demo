@@ -63,7 +63,7 @@ export default function CategoryShowSection() {
             <div>
               <Link href={`/Products?category=${category._id}`}>
                 <Button variant="secondary" className=" text-xl py-2 px-6 bg-transparent">
-                  تسوق الآن
+                  عرض المزيد
                 </Button>
               </Link>
             </div>

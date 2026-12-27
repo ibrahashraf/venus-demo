@@ -5,6 +5,7 @@ import { event } from "@/lib/gtag";
 import axiosClient from "@/lib/axiosClient";
 import { ShoppingCart } from "@mui/icons-material";
 import Link from "next/link";
+import {trackMetaEvent} from "@/lib/MetaPixel";
 
 export const CartContext = createContext({
   cart: [],
@@ -108,13 +109,26 @@ export function CartContextProvider({ children }) {
 
 
 
+  
   const addProduct = async (product) => {
-    const { _id, images, title, selectedColor, selectedSize ,stock , price, category, promotionId} = product;
+    const {
+      _id,
+      images,
+      title,
+      selectedColor,
+      selectedSize,
+      stock,
+      price,
+      category,
+      promotionId,
+    } = product;
+
+    if (stock < 1) {
+      toast.warning("هذا المنتج غير متوفر في المخزون");
+      return;
+    }
+
     if (isLoggedIn) {
-      if (stock < 1) {
-          toast.warning(` هذا المنتج غير متوفر في المخزون`);
-          return;
-        }
       try {
         await axiosClient.post("/api/cart", {
           productId: _id,
@@ -127,58 +141,89 @@ export function CartContextProvider({ children }) {
           category,
           promotionId: promotionId || null,
         }, { skipRedirect: true });
+
         toast.success(
           <div className="flex flex-col gap-4 justify-center items-center w-full">
             <div>تمت إضافة المنتج الى سلة التسوق</div>
-            <Link href="/Cart" className=" w-full border border-accent text-accent hover:bg-accent hover:text-white transition  text-center py-2">View Cart  <ShoppingCart sx={{ fontSize: "16px" }} /></Link>
+            <Link href="/Cart" className="w-full border border-accent text-accent hover:bg-accent hover:text-white transition text-center py-2">
+              عرض السلة <ShoppingCart sx={{ fontSize: "16px" }} />
+            </Link>
           </div>
         );
+
         fetchServerCart();
+
       } catch (error) {
         console.error("Failed to add product", error);
         toast.error(error);
+        return;
       }
+
     } else {
       const existingIndex = cart.findIndex(
-        (item) => 
-          item._id === _id && 
-          item.selectedColor === selectedColor && 
+        (item) =>
+          item._id === _id &&
+          item.selectedColor === selectedColor &&
           item.selectedSize === selectedSize
       );
+
       if (existingIndex !== -1) {
         const updated = [...cart];
+
         if (updated[existingIndex].quantity >= stock) {
-          toast.warning(` هذا المنتج غير متوفر في المخزون `);
+          toast.warning("هذا المنتج غير متوفر في المخزون");
           return;
         }
+
         updated[existingIndex].quantity += 1;
         setCart(updated);
+
       } else {
         setCart(prev => [
           ...prev,
-          { 
+          {
             _id,
             images,
             title,
             selectedColor,
-            selectedSize, 
+            selectedSize,
             quantity: 1,
             stock,
-            price, 
+            price,
             category,
             promotionId: promotionId || null,
           },
         ]);
       }
+
       toast.success(
         <div className="flex flex-col gap-4 justify-center items-center w-full">
           <div>تمت إضافة المنتج الى سلة التسوق</div>
-          <Link href="/Cart" className=" w-full border border-accent text-accent hover:bg-accent hover:text-white transition text-center py-2">View Cart  <ShoppingCart sx={{ fontSize: "16px" }} /></Link>
-        </div>
-      , {
-        pauseOnHover: false
-      });
+          <Link href="/Cart" className="w-full border border-accent text-accent hover:bg-accent hover:text-white transition text-center py-2">
+            عرض السلة <ShoppingCart sx={{ fontSize: "16px" }} />
+          </Link>
+        </div>,
+        { pauseOnHover: false }
+      );
     }
+
+    // Meta Pixel: AddToCart
+    trackMetaEvent("AddToCart", {
+      content_ids: [String(_id)],
+      content_type: "product",
+      content_name: title,
+      value: Number(price),
+      currency: "EGP",
+      contents: [
+        {
+          id: String(_id),
+          quantity: 1,
+          item_price: Number(price),
+        },
+      ],
+    });
+
+    // Existing Google Analytics event
     event({
       action: "add_to_cart",
       params: {
@@ -197,6 +242,7 @@ export function CartContextProvider({ children }) {
       },
     });
   };
+
 
 
   const removeProduct = async (productId, selectedColor, selectedSize) => {

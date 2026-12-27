@@ -6,6 +6,7 @@ import { Order } from "@/models/Order";
 import { User } from "@/models/User";
 import { Promotion } from "@/models/Promotion";
 import axiosClient from "@/lib/axiosClient";
+import { generateOrderNumber } from "@/lib/generateOrderNumber";
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -89,7 +90,10 @@ export default async function handler(req, res) {
       );
     }
 
+    const orderNumber = await generateOrderNumber();
+    
     const orderDoc = await Order.create({
+      orderNumber,
       user: user?._id || null,
       line_items,
       name,
@@ -108,7 +112,10 @@ export default async function handler(req, res) {
       total,
     });
 
-    res.status(201).json({ success: true });
+    res.status(201).json({
+       success: true,
+       orderNumber: orderDoc.orderNumber,
+      });
   }
   // === Online Payment ===
   if (paymentMethod === "Paymob") {
@@ -137,9 +144,11 @@ export default async function handler(req, res) {
       });
     }
 
-// Now compute the total in cents
-const totalCents = items.reduce((sum, item) => sum + item.amount, 0);
+  // Now compute the total in cents
+  const totalCents = items.reduce((sum, item) => sum + item.amount, 0);
+  const orderNumber = await generateOrderNumber();
   const orderDoc = await Order.create({
+    orderNumber,
     user: user?._id || null,
     line_items,
     name,
@@ -197,7 +206,10 @@ const totalCents = items.reduce((sum, item) => sum + item.amount, 0);
     // === 2. Build Unified Checkout URL ===
     const paymentUrl = `https://accept.paymob.com/unifiedcheckout/?publicKey=${process.env.PAYMOB_PUBLIC_KEY}&clientSecret=${clientSecret}`;
 
-    res.status(200).json({ url: paymentUrl });
+    res.status(200).json({
+       url: paymentUrl,
+        orderNumber: orderDoc.orderNumber,
+      });
 
   } catch (error) {
     console.error("Paymob Unified Checkout Error:", error.response?.data || error.message);

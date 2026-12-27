@@ -23,7 +23,7 @@ export default function ImageCarousel({ images = [], alt = '' }) {
 
   return (
     <>
-      <div className="relative w-[300px] sm:w-[450px] rounded-sm overflow-hidden">
+      <div className="relative w-[450px] rounded-sm overflow-hidden">
         <div ref={sliderRef} className="keen-slider">
           {images.map((src, idx) => (
             <div
@@ -36,27 +36,31 @@ export default function ImageCarousel({ images = [], alt = '' }) {
                 alt={alt}
                 width={300}
                 height={400}
-                className="object-contain w-[300px] h-[400px] sm:w-[450px] sm:h-[600px]"
+                className="object-contain w-[450px] h-[600px]"
               />
             </div>
           ))}
         </div>
 
-        {/* Prev */}
-        <button
-          onClick={scrollPrev}
-          className="absolute top-1/2 left-4 sm:left-6 -translate-y-1/2  z-10 text-white hover:text-black"
-        >
-          <KeyboardArrowLeft fontSize="large" />
-        </button>
+        {images.length > 1 && (
+          <>
+            {/* Prev */}
+            <button
+              onClick={scrollPrev}
+              className="absolute top-1/2 left-0  -translate-y-1/2  z-10 text-white hover:text-black bg-primary/50   rounded-full p-0.5 shadow-md"
+            >
+              <KeyboardArrowLeft fontSize="large" />
+            </button>
 
-        {/* Next */}
-        <button
-          onClick={scrollNext}
-          className="absolute top-1/2 right-4 sm:right-6 -translate-y-1/2  z-10 text-white hover:text-black"
-        >
-          <KeyboardArrowRight fontSize="large" />
-        </button>
+            {/* Next */}
+            <button
+              onClick={scrollNext}
+              className="absolute top-1/2 right-0  -translate-y-1/2  z-10 text-white hover:text-black bg-primary/50   rounded-full p-0.5 shadow-md"
+            >
+              <KeyboardArrowRight fontSize="large" />
+            </button>
+          </>
+        )}
 
         {/* Dots */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10" dir='ltr'>

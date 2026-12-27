@@ -80,7 +80,7 @@ export default function CartFirstStep(
             <div className="grid grid-cols-1 min-h-[calc(100vh-100px)] lg:max-w-[85%] lg:mx-auto p-6 lg:grid-cols-[3fr_2fr] gap-8">
                 {/* Cart Items */}
                 <div className="bg-white shadow rounded-lg p-6 text-left space-y-6 ">
-                    <h1 className="text-3xl font-bold mb-4">سلة التسوق</h1>
+                    <h1 className="text-3xl font-bold mb-4 text-right">سلة التسوق</h1>
                     { productsLoading 
                         ? (
                             <>
@@ -129,15 +129,15 @@ export default function CartFirstStep(
                             onClick={() => setShowForm(true)}
                             className="w-full bg-gray-100 border border-gray-300 text-gray-800 py-3 rounded hover:bg-gray-200 transition"
                             >
-                            هل لديك كوبون؟ اضغط هنا لإدخاله.
+                            هل لديك كوبون خصم؟ اضغط هنا لإدخاله.
                             </button>
                         ) : (
                             <div>
-                            <label className="font-medium block mb-1">أدخل كود الكوبون</label>
+                            <label className="font-medium block mb-1">أدخل الكوبون</label>
                             <div className="space-y-2">
                                 <input
                                 type="text"
-                                placeholder="أدخل كود الكوبون"
+                                placeholder="أدخل كود الخصم"
                                 value={couponCode}
                                 onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                                 className="w-full rounded-sm p-3 border-b-2 border-gray-300 focus:outline-none focus:border-black"

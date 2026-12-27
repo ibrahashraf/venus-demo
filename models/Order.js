@@ -1,6 +1,7 @@
 import mongoose, { model, models, Schema } from "mongoose";
 
 const OrderSchema = new Schema({
+    orderNumber: { type: String, unique: true, required: true},
     user: { type: mongoose.Types.ObjectId, ref: 'User', required: false },
     line_items: [
         {

@@ -20,8 +20,6 @@ export default function Cart() {
   const { data: session } = useSession();
   const [shippingInfo, setShippingInfo] = useState(null);
   const [ shippingOptions, setShippingOptions ] = useState([]);
-  const [shippingCost, setShippingCost] = useState(0);
-  const [estimatedDelivery, setEstimatedDelivery] = useState('');
   const [shippingLoading, setShippingLoading] = useState(true);
   const [products, setProducts] = useState([]);
   const [productsLoading, setProductsLoading] = useState(false);
@@ -61,6 +59,17 @@ export default function Cart() {
     (acc, item) => acc + item.price * (item.quantity || 1),
     0
   ).toFixed(2);
+  const totalProducts = cart.reduce(
+    (total, item) => total + (Number(item.quantity) || 1),
+    0
+  );
+  const selectedShippingOption = shippingOptions.find(
+    (option) => option.governorate === state.governorate
+  );
+  const shippingCost = selectedShippingOption
+    ? selectedShippingOption.cost + Math.max(0, totalProducts - 3) * 15
+    : 0;
+  const estimatedDelivery = selectedShippingOption?.estimatedDelivery || '';
   
   const discountAmount = discounts.reduce(
     (acc, discount) => acc + discount.discountAmount,
@@ -69,19 +78,13 @@ export default function Cart() {
   
   
   const totalBeforeShipping = Math.max(0, subtotal - (couponDiscount || discountAmount));
-  const totalBeforeDiscount = subtotal + shippingCost;
+  const totalBeforeDiscount = Number(subtotal) + shippingCost;
   const total = (totalBeforeShipping + shippingCost);
 
   const proceedToSecondStep = () => {
     setCartStep("second");
     window.scrollTo(0, 0);
   };
-
-  useEffect(() => {
-    if (!state.governorate) return;
-    setShippingCost(shippingOptions.find((option) => option.governorate === state.governorate)?.cost || 0);
-    setEstimatedDelivery(shippingOptions.find((option) => option.governorate === state.governorate)?.estimatedDelivery || '');
-  }, [state.governorate, shippingOptions]);
 
   useEffect(() => {
     setProductsLoading(true);

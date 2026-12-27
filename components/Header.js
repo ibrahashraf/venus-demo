@@ -3,7 +3,7 @@ import Link from 'next/link';
 import React, { useContext, useState, useRef, useEffect } from 'react';
 import { CartContext } from '@/contexts/CartContext';
 import { WishListContext } from "@/contexts/WishListContext";
-import { Menu, Close, ShoppingCart, FavoriteBorder, PersonOutline, Search, Login } from '@mui/icons-material';
+import { Menu, Close, ShoppingCart, FavoriteBorder, Person, Search, Login } from '@mui/icons-material';
 import SignInModal from '@/components/modals/SignInModal';
 import SearchModal from '@/components/modals/SearchModal';
 import UserModal from "@/components/modals/UserModal";
@@ -131,7 +131,7 @@ export default function Header() {
                   onClick={() => setShowUser(!showUser)}
                   className="relative group"
                 >
-                  <PersonOutline
+                  <Person
                   fontSize='medium'
                   className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`}
                 />
@@ -142,7 +142,7 @@ export default function Header() {
                 onClick={() => router.push('/signin')}
                 className='relative group'
               >
-                <PersonOutline
+                <Person
                   fontSize='medium'
                   className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`}
                 />
@@ -248,7 +248,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="bg-neutral-50  fixed  pt-20 h-[calc(100vh-73px)] overflow-y-auto w-screen top-[72px] left-0 z-50 animate-slideFromLeft ">
+        <div className={`bg-neutral-50  fixed  pt-20 ${isScrolled ? 'h-[calc(100vh-64px)] top-[64px]' :  'h-[calc(100vh-100px)] top-[100px]'} overflow-y-auto w-screen  left-0 z-50 animate-slideFromLeft` }>
           <div className="flex items-center justify-between absolute top-0 w-full p-5">
             {session && (
               <div className="text-2xl font-bold bg-neutral-50 absolute top-6 left-1/2 transform -translate-x-1/2 text-accent">{session.user.name}</div>
@@ -262,14 +262,6 @@ export default function Header() {
             <Link href="/Products"onClick={() => setMobileMenuOpen(false)}>
              المنتجات
             </Link>
-            {categories.length > 0 && categories.map((category) => (
-              <Link 
-                key={category._id} 
-                href={`/Products?category=${category._id}`} 
-                onClick={() => setMobileMenuOpen(false)}
-                
-              >{category.name}</Link>
-            ))}
             <Link href="/ContactUs" onClick={() => setMobileMenuOpen(false)}>
               تواصل معنا
             </Link>

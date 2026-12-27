@@ -102,7 +102,7 @@ export default function CartSecondStep( {
         couponCodeId: appliedCoupon?._id || null,
       }, {skipRedirect: true});
       if (paymentMethod === "Pay on Delivery") {
-        window.location.href = "/thank-you";
+        window.location.href = `/thank-you?orderNumber=${res.data.orderNumber}`;
         clearCart();
       } else if (res.data.url) {
         window.location.href = res.data.url;
@@ -130,13 +130,28 @@ export default function CartSecondStep( {
         <h2 className="text-2xl font-bold mt-0">بيانات الشحن</h2>
         {!editMode ? (
           <div className="space-y-2 border relative rounded-sm p-4">
-            <p><strong>الاسم:</strong> {state.name}</p>
-            <p><strong>رقم الهاتف:</strong> {state.phone}</p>
-            <p><strong>العنوان:</strong> {state.address}</p>
-            <p><strong>المدينة:</strong> {state.city}</p>
-            <p><strong>المحافظة:</strong> {state.governorate}</p>
+            <p className="flex gap-2 justify-end"> 
+              {state.name} 
+              <strong>: الاسم</strong>
+            </p>
+            <p className="flex gap-2 justify-end">
+              {state.phone} 
+              <strong> : رقم الهاتف</strong>
+            </p>
+            <p className="flex gap-2 justify-end">
+              {state.address} 
+              <strong>: العنوان</strong>
+            </p>
+            <p className="flex gap-2 justify-end">
+              {state.city} 
+              <strong>: المدينة</strong>
+            </p>
+            <p className="flex gap-2 justify-end">
+              {state.governorate} 
+              <strong>: المحافظة</strong>
+            </p>
             <button
-              className=" text-blue-600 absolute top-4 right-4"
+              className=" text-blue-600 absolute top-4 left-4"
               onClick={() => setEditMode(true)}
             >
              <Edit fontSize="small" /> تعديل 

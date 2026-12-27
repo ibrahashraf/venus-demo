@@ -118,7 +118,7 @@ export default function Products({  }) {
   }, [products]);
 
   useEffect(() => {
-    let filtered = [...products];
+    let filtered = [...products].filter(product => product.variants.map(v => v.stock).reduce((a, b) => a + b, 0) > 0); // Filter out products with no stock
 
     if (selectedCategory) {
       let selectedAndChildCategoryIds = [selectedCategory._id];
@@ -157,7 +157,12 @@ export default function Products({  }) {
     
   }, [selectedCategory, selectedSizes, selectedColors, products, sortOption]);
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const handleCategoryChange = (category) => {
+    scrollToTop();
     if (selectedCategory?._id === category._id) {
       setSelectedCategory(null);
     } else {
@@ -166,6 +171,7 @@ export default function Products({  }) {
   };
 
   const handleSizeChange = (size) => {
+    scrollToTop();
     if (selectedSizes.includes(size)) {
       setSelectedSizes(selectedSizes.filter((s) => s !== size));
     } else {
@@ -174,6 +180,7 @@ export default function Products({  }) {
   };
 
   const handleColorChange = (color) => {
+    scrollToTop();
     if (selectedColors.includes(color)) {
       setSelectedColors(selectedColors.filter((c) => c !== color));
     } else {
@@ -324,6 +331,7 @@ export default function Products({  }) {
                     <div className="flex flex-col justify-center w-full ">
                       <button
                         onClick={() => {
+                          scrollToTop();
                           setSelectedSizes([]);
                           setSelectedColors([]);
                           setSelectedCategory(null);
@@ -402,11 +410,11 @@ export default function Products({  }) {
               </div>
               {/* breadcrumbs */}
               { selectedCategory && (<div className="justify-self-start max-sm:text-md mt-2 pb-2">
-                 <button className="text-neutral-500 hover:text-primary" onClick={() => setSelectedCategory(null)}>كل الأقسام</button>
+                   <button className="text-neutral-500 hover:text-primary" onClick={() => { scrollToTop(); setSelectedCategory(null); }}>كل الأقسام</button>
                 {
                   selectedCategory?.parentCategory ? (
                     <>
-                      <button className="text-neutral-500 hover:text-primary" onClick={() => setSelectedCategory(categories.find((c) => c._id === selectedCategory?.parentCategory))}> / {categories.find((c) => c._id === selectedCategory?.parentCategory)?.name}</button>
+                        <button className="text-neutral-500 hover:text-primary" onClick={() => { scrollToTop(); setSelectedCategory(categories.find((c) => c._id === selectedCategory?.parentCategory)); }}> / {categories.find((c) => c._id === selectedCategory?.parentCategory)?.name}</button>
                       <span> / {selectedCategory?.name}</span>
                     </>
                   ) : (

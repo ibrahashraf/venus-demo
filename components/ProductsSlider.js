@@ -47,8 +47,6 @@ export default function ProductsSlider({ products }) {
             </div>
           ))}
         </div>
-
-        {/* Arrows */}
       </div>
     </section>
   );
