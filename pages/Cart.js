@@ -4,7 +4,7 @@ import { PromotionContext } from "@/contexts/PromotionContext";
 import { useSession } from "next-auth/react";
 import CartFirstStep from "@/components/cart/CartFirstStep";
 import CartSecondStep from "@/components/cart/CartSecondStep";
-import { ArrowCounterClockwiseIcon , ShoppingCartIcon  } from "@phosphor-icons/react";
+import { ArrowRightIcon , ShoppingCartIcon  } from "@phosphor-icons/react";
 import Link from "next/link";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import axiosClient from "@/lib/axiosClient";
@@ -194,7 +194,7 @@ export default function Cart() {
       {cartStep === 'second' && 
       <div className="w-full flex  items-center justify-end lg:max-w-[85%] lg:mx-auto px-6">
         <button onClick={() => setCartStep('first')} className=" text-2xl pt-6  flex items-center gap-1 text-gray-600 hover:text-gray-800 transition ">
-        رجوع <ArrowCounterClockwiseIcon /> 
+        رجوع <ArrowRightIcon /> 
         </button>
       </div>
       }

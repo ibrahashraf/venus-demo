@@ -16,10 +16,10 @@ export default function Error({ statusCode }) {
             <Button
                 variant="secondary"
                 onClick={() => window.location.reload()}
-                className=""
+                className="flex items-center justify-center px-4 py-2 "
             >
-                حاول مرة أخرى
                 <ArrowCounterClockwiseIcon className="mr-2" />
+                حاول مرة أخرى
             </Button>
             <Link href="/">
                 <Button variant="primary" className=" mt-4">

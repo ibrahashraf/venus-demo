@@ -97,9 +97,9 @@ export default function Footer() {
                 </div>
                 <div>
                     <ul className="space-y-4 text-md text-right max-sm:text-center text-neutral-500 ">
-                        <li className=" flex gap-1 max-sm:justify-center"> .المنصورة, اخر شارع السجن من شارع عبد السلام عارف<MapPinIcon sx={{color: "#9ca3af"}} /></li>
-                        <li className=" flex gap-1 max-sm:justify-center">الاسكندرية, العجمي, منتصف شارع البيطاش, اول شارع السماليهي واحد<MapPinIcon sx={{color: "#9ca3af"}} /></li>
-                        <li className=" flex gap-1 max-sm:justify-center justify-end max-sm:text-[20px]" > 011 47 111 094 <PhoneIcon sx={{color: "#9ca3af"}} /></li>
+                        <li className=" flex gap-1 max-sm:justify-center"> .المنصورة, اخر شارع السجن من شارع عبد السلام عارف<MapPinIcon fontSize={28} sx={{color: "#9ca3af"}} /></li>
+                        <li className=" flex gap-1 max-sm:justify-center">الاسكندرية, العجمي, منتصف شارع البيطاش, اول شارع السماليهي واحد<MapPinIcon fontSize={32} sx={{color: "#9ca3af"}} /></li>
+                        <li className=" flex gap-1 max-sm:justify-center justify-end max-sm:text-[20px]" > 011 47 111 094 <PhoneIcon fontSize={20} sx={{color: "#9ca3af"}} /></li>
                     </ul>
                 </div>
                 <div className="lg:mt-10 border-t lg:col-span-5 border-gray-600 p-6 flex flex-col lg:flex-row justify-between items-center text-md text-gray-400">
@@ -107,10 +107,10 @@ export default function Footer() {
                         <p>© {new Date().getFullYear()} Venus Outlet. جميع الحقوق محفوظة.</p>
                     </div>
                     <div className="flex gap-2 mt-4 lg:mt-0">
-                        <a target="_blank" href="https://www.facebook.com/venusegypt2017" className="hover:text-[#1877F2]" aria-label="Facebook"><FacebookLogoIcon fontSize="medium"  /></a>
-                        <a target="_blank" href="https://www.instagram.com/venus.outlet.egypt/" className="hover:text-[#E1306C]"  aria-label="Instagram"><InstagramLogoIcon fontSize="medium" /></a>
-                        <a target="_blank" href="https://t.me/venus_mansoura" className="hover:text-[#0088CC]" aria-label="Telegram"><TelegramLogoIcon fontSize="medium"  /></a>
-                        <a target="_blank" href="https://www.tiktok.com/@venus.outlet" className="hover:text-black" aria-label="TikTok"><TiktokLogoIcon fontSize="medium"  /></a>
+                        <a target="_blank" href="https://www.facebook.com/venusegypt2017" className="text-[#1877F2]" aria-label="Facebook"><FacebookLogoIcon className="text-white bg-[#1877F2] rounded-full" weight="bold" fontSize={28}  /></a>
+                        <a target="_blank" href="https://www.instagram.com/venus.outlet.egypt/" className="text-[#E1306C]"  aria-label="Instagram"><InstagramLogoIcon fontSize={28} /></a>
+                        <a target="_blank" href="https://t.me/venus_mansoura" className="text-[#0088CC]" aria-label="Telegram"><TelegramLogoIcon fontSize={28}  /></a>
+                        <a target="_blank" href="https://www.tiktok.com/@venus.outlet" className="text-black" aria-label="TikTok"><TiktokLogoIcon fontSize={28}  /></a>
                     </div>
                 </div>
             </div>

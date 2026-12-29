@@ -77,9 +77,9 @@ export default function SearchModal({ onClose }) {
             onClick={onClose}
             
           >
-            <XIcon className=" text-primary text-4xl " />
+            <XIcon className=" text-primary text-3xl " />
           </button>
-          <MagnifyingGlassIcon className="absolute top-4 right-4 text-neutral-500 text-2xl z-10"  />
+          <MagnifyingGlassIcon weight='bold' className="absolute top-4 right-6 text-neutral-500 text-2xl z-10"  />
           <input
             type="text"
             placeholder="بحث..."

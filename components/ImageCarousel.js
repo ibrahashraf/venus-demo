@@ -47,7 +47,7 @@ export default function ImageCarousel({ images = [], alt = '' }) {
             {/* Prev */}
             <button
               onClick={scrollPrev}
-              className="absolute top-1/2 left-0  -translate-y-1/2  z-10 text-white hover:text-black bg-primary/50   rounded-full p-0.5 shadow-md"
+              className="absolute top-1/2 left-0  -translate-y-1/2  z-10 text-white hover:text-black bg-primary/50   rounded-full p-2 shadow-md"
             >
               <CaretLeftIcon  fontSize="large" />
             </button>
@@ -55,7 +55,7 @@ export default function ImageCarousel({ images = [], alt = '' }) {
             {/* Next */}
             <button
               onClick={scrollNext}
-              className="absolute top-1/2 right-0  -translate-y-1/2  z-10 text-white hover:text-black bg-primary/50   rounded-full p-0.5 shadow-md"
+              className="absolute top-1/2 right-0  -translate-y-1/2  z-10 text-white hover:text-black bg-primary/50   rounded-full p-2 shadow-md"
             >
               <CaretRightIcon  fontSize="large" />
             </button>

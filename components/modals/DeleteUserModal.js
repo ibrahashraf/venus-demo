@@ -34,9 +34,9 @@ export default function DeleteUserModal({ onClose }) {
     >
       <div className="bg-white p-10 rounded-sm shadow-lg w-full max-w-md relative" >
         <button onClick={onClose} className="absolute top-3 left-3 text-gray-500 hover:text-black">
-          <XIcon />
+          <XIcon fontSize={28} />
         </button>
-        <h2 className="text-2xl text-center font-bold">تأكيد حذف الحساب</h2>
+        <h2 className="text-2xl text-center font-bold mb-4">تأكيد حذف الحساب</h2>
         <p className="text-center text-gray-600">
           سيؤدي حذف حسابك إلى إزالة جميع بياناتك. لا يمكن التراجع عن هذا الإجراء.
         </p>

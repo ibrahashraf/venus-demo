@@ -1,5 +1,5 @@
 
-import { ArrowRightIcon  } from '@phosphor-icons/react';
+import { ArrowLeftIcon  } from '@phosphor-icons/react';
 import Link from 'next/link';
 import Image from 'next/image';
 import featuredImage from '../../public/assets/featured.png';
@@ -38,17 +38,17 @@ export default function Featured() {
 
           <div className="mt-4 mb:mt-6 flex max-md:flex-col-reverse items-end justify-end gap-3">
 
-            <Link
+            {/* <Link
               href="/Products"
               className="inline-flex items-center justify-center py-2 md:py-3 max-md:w-[130px]  max-md:text-sm font-bold md:px-9 gap-2 rounded-lg border border-primary  transition hover:bg-primary hover:text-white"
             >
               عرض الكولكشن
-            </Link>
+            </Link> */}
             <Link
               href="/Products"
-              className="inline-flex items-center justify-center py-2 md:py-3 max-md:w-[130px] max-md:text-sm md:px-9 gap-2 rounded-lg bg-accent  font-bold text-white transition hover:opacity-90"
+              className="inline-flex items-center justify-center py-3 max-md:w-[160px] max-md:text-md px-2 md:px-9 gap-2 rounded-lg bg-accent  font-bold text-white transition hover:opacity-90"
             >
-              <ArrowRightIcon /> تسوق الآن
+              <ArrowLeftIcon weight='bold' fontSize={20} /> عرض الكولكشن
             </Link>
           </div>
         </div>
@@ -63,7 +63,7 @@ export default function Featured() {
             className="h-full w-full object-contain "
           />
         </div>
-        <div className="flex md:hidden  absolute z-20 items-end justify-center inset-y-auto top-[33%] left-[-10%] h-[80%] w-[75%]">
+        <div className="flex md:hidden  absolute z-20 items-end justify-center inset-y-auto top-[40%] left-[-10%] h-[75%] w-[70%]">
           <Image
             src={featuredMobileImage}
             alt="تشكيلة فينوس للأم والأطفال"
@@ -83,12 +83,12 @@ export default function Featured() {
               alt="تشكيلة فينوس للبنات"
               className="w-[50%] object-contain"
               />
-              <div className="flex-col items-center justify-center gap-4 text-center text-lg font-bold">
+              <div className="flex-col items-center justify-center gap-6 text-center text-lg font-bold">
                 <p>
                    تشكيلة البناتي   
                 </p>
-                <p className= "text-accent">
-                 <ArrowRightIcon />  عرض 
+                <p className= "text-accent flex justify-center items-center gap-1">
+                 <ArrowLeftIcon weight='bold' />  عرض 
                 </p>
               </div>
           </Link>
@@ -100,12 +100,12 @@ export default function Featured() {
               alt="تشكيلة فينوس للأولاد"
               className="w-[50%] object-contain"
               />
-              <div className="flex-col items-center justify-center gap-4 text-center text-lg font-bold">
+              <div className="flex-col items-center justify-center gap-6 text-center text-lg font-bold">
                 <p>
                   تشكيلة الأولادي
                 </p>
-                 <p className= "text-accent">
-                 <ArrowRightIcon />  عرض 
+                 <p className= "text-accent flex justify-center items-center gap-1">
+                 <ArrowLeftIcon weight='bold' />  عرض 
                 </p>
               </div>
           </Link>
@@ -121,8 +121,8 @@ export default function Featured() {
                 <p>
                   تشكيلة المواليد
                 </p>
-                 <p className= "text-accent">
-                <ArrowRightIcon />   عرض 
+                 <p className= "text-accent flex justify-center items-center gap-1">
+                <ArrowLeftIcon weight='bold' />   عرض 
                 </p>
               </div>
           </Link>

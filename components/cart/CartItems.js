@@ -116,8 +116,8 @@ export default function CartItems({ products }) {
                 </div>
               </div>
 
-              <Link href={`/product/${productId}`} className="text-blue-500 hover:text-blue-700 mt-2 inline-flex items-center gap-1">
-                <ArrowSquareOutIcon fontSize="small" />
+              <Link href={`/product/${productId}`} className="text-blue-500 hover:text-blue-700 mt-2 inline-flex items-center gap-1 w-fit">
+                <ArrowSquareOutIcon fontSize={20} />
                 عرض المنتج
               </Link>
             </div>

@@ -122,9 +122,9 @@ export default function OrdersPage() {
         <div className="max-w-3xl mx-auto px-4 py-12 min-h-[60vh]" dir="rtl">
 
           {/* Page Header */}
-          <div className="text-center mb-10">
+          <div className="text-center mb-10 flex flex-col items-center justify-center gap-1">
             <ShoppingBagIcon
-              className="text-gray-500 mb-3"
+              className="text-gray-500"
               style={{ fontSize: 40 }}
             />
 
@@ -171,7 +171,7 @@ export default function OrdersPage() {
             <div className="text-center border rounded-sm p-10 space-y-4">
               <ShoppingBagIcon
                 className="text-gray-400"
-                style={{ fontSize: 48 }}
+                fontSize={48}
               />
 
               <p className="text-gray-600">
@@ -228,7 +228,7 @@ export default function OrdersPage() {
                           </div>
 
                           <div className="flex items-center gap-1 text-sm text-gray-500">
-                            <CalendarDotsIcon style={{ fontSize: 14 }} />
+                            <CalendarDotsIcon fontSize={18} />
                             <span dir="ltr">
                               {formatDate(order.createdAt)}
                             </span>
@@ -260,8 +260,8 @@ export default function OrdersPage() {
                       <section className="space-y-4">
 
                         <h3 className="font-bold flex items-center gap-2">
-                          <ShoppingBagIcon fontSize="small" />
-                          المنتجات
+                          <ShoppingBagIcon fontSize={18} />
+                          المنتجات ({order.line_items.length})
                         </h3>
 
                         {order.line_items.map((item, index) => (
@@ -297,7 +297,7 @@ export default function OrdersPage() {
                       <section className="border-y py-4 space-y-3">
 
                         <h3 className="font-bold flex items-center gap-2 mb-3">
-                          <ReceiptIcon fontSize="small" />
+                          <ReceiptIcon fontSize={18} />
                           ملخص الفاتورة
                         </h3>
 
@@ -329,7 +329,7 @@ export default function OrdersPage() {
                       <section className="space-y-3">
 
                         <h3 className="font-bold flex items-center gap-2">
-                          <TruckIcon fontSize="small" />
+                          <TruckIcon fontSize={18} />
                           بيانات التوصيل
                         </h3>
 
@@ -356,7 +356,7 @@ export default function OrdersPage() {
                       <section className="space-y-3">
 
                         <h3 className="font-bold flex items-center gap-2">
-                          <CreditCardIcon fontSize="small" />
+                          <CreditCardIcon fontSize={18} />
                           معلومات الدفع
                         </h3>
 

@@ -145,7 +145,7 @@ export function CartContextProvider({ children }) {
         toast.success(
           <div className="flex flex-col gap-4 justify-center items-center w-full">
             <div>تمت إضافة المنتج الى سلة التسوق</div>
-            <Link href="/Cart" className="w-full border border-accent text-accent hover:bg-accent hover:text-white transition text-center py-2">
+            <Link href="/Cart" className="w-full border border-accent text-accent hover:bg-accent hover:text-white transition text-center py-2 flex justify-center items-center gap-2">
               عرض السلة <ShoppingCartIcon sx={{ fontSize: "16px" }} />
             </Link>
           </div>
@@ -199,7 +199,7 @@ export function CartContextProvider({ children }) {
       toast.success(
         <div className="flex flex-col gap-4 justify-center items-center w-full">
           <div>تمت إضافة المنتج الى سلة التسوق</div>
-          <Link href="/Cart" className="w-full border border-accent text-accent hover:bg-accent hover:text-white transition text-center py-2">
+          <Link href="/Cart" className="w-full border border-accent text-accent hover:bg-accent hover:text-white transition text-center py-2  flex justify-center items-center gap-2">
             عرض السلة <ShoppingCartIcon sx={{ fontSize: "16px" }} />
           </Link>
         </div>,

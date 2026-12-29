@@ -108,7 +108,7 @@ export default function ThankYouPage() {
           <div className="space-y-7">
 
             {/* Success Header */}
-            <div className="text-center space-y-3">
+            <div className="text-center space-y-3 flex flex-col items-center justify-center">
               <CheckCircleIcon
                 className="text-green-600"
                 style={{ fontSize: 64 }}
@@ -142,7 +142,7 @@ export default function ThankYouPage() {
             {/* Products */}
             <div className="bg-secondary border rounded-sm p-5 space-y-5">
               <div className="flex items-center gap-2 border-b pb-4">
-                <ShoppingBagIcon />
+                <ShoppingBagIcon fontSize={24} />
                 <h2 className="text-xl font-bold">
                   تفاصيل الطلب
                 </h2>
@@ -216,7 +216,7 @@ export default function ThankYouPage() {
               </h2>
 
               <div className="flex items-start gap-3">
-                <PackageIcon className="text-gray-500" />
+                <PackageIcon className="text-gray-500" fontSize={18} />
                 <div>
                   <p className="font-semibold">{order.name}</p>
                   <p className="text-sm text-gray-600">
@@ -226,14 +226,14 @@ export default function ThankYouPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <MapPinIcon className="text-gray-500" />
+                <MapPinIcon className="text-gray-500" fontSize={18} />
                 <p className="text-gray-600">
                   {order.address}, {order.city}, {order.governorate}
                 </p>
               </div>
 
               <div className="flex items-center gap-3">
-                <CreditCardIcon className="text-gray-500" />
+                <CreditCardIcon className="text-gray-500" fontSize={18} />
                 <p>
                   {order.paymentMethod === "Pay on Delivery"
                     ? "الدفع عند الاستلام"

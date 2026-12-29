@@ -60,14 +60,14 @@ export default function UserModal({ onClose }) {
                     </Link>
                     <button
                         onClick={() => {setOpenDelete(true)}}
-                        className="text-right"
+                        className="text-right text-red-600"
                         
                     >
                         حذف الحساب
                     </button>
                     <button
                         onClick={() => handleSignOut()}
-                        
+                        className="flex justify-center items-center gap-2 "
                     >
                         تسجيل الخروج <SignOutIcon />
                     </button>

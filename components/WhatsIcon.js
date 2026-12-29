@@ -35,8 +35,9 @@ export default function WhatsAppButton() {
               textDecoration: "none",
               fontSize: "16px",
             }}
+            className="flex justify-center items-center gap-1 py-1"
           >
-            <WhatsappLogoIcon sx={{ fontSize: 36  }} className=' rounded-full p-0.5 mr-1' />
+            <WhatsappLogoIcon fontSize={35} className=' rounded-full p-0.5 mr-1' />
               راسلنا على واتساب
           </a>
         </div>
@@ -49,7 +50,7 @@ export default function WhatsAppButton() {
               }
               aria-label="الدردشة على واتساب"
             >
-              { isOpen ? (<XIcon fontSize='large' className='text-[35px] sm:text-[60px]' />) : (<WhatsappLogoIcon fontSize='large' className='text-[35px] sm:text-[60px]' />)}
+              { isOpen ? (<XIcon fontSize={35} />) : (<WhatsappLogoIcon  weight="duotone" fontSize={35} />)}
             </button>
     </div>
   );

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import React, { useContext, useState, useRef, useEffect } from 'react';
 import { CartContext } from '@/contexts/CartContext';
 import { WishListContext } from "@/contexts/WishListContext";
-import { ListIcon , XIcon  , ShoppingCartIcon , HeartIcon , UserGearIcon , MagnifyingGlassIcon , SignInIcon  } from '@phosphor-icons/react';
+import { ListIcon , XIcon  , ShoppingCartIcon , HeartIcon , UserCircleIcon  , MagnifyingGlassIcon , SignInIcon  } from '@phosphor-icons/react';
 import SignInModal from '@/components/modals/SignInModal';
 import SearchModal from '@/components/modals/SearchModal';
 import UserModal from "@/components/modals/UserModal";
@@ -121,29 +121,27 @@ export default function Header() {
             className={"md:hidden z-50 "}
             aria-label={"فتح القائمة"}
           >
-            {mobileMenuOpen ? <XIcon className={'text-neutral-200 animate-rotateIn'} /> : <ListIcon className={isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'} /> }
+            {mobileMenuOpen ? <XIcon fontSize={24} className={'text-neutral-200 animate-rotateIn'} /> : <ListIcon fontSize={24} className={isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'} /> }
           </button>
           {/* Desktop User Menu */}
-          <div className=" items-center gap-4 relative" ref={dropdownRef}>
+          <div className="  flex items-center relative" ref={dropdownRef}>
             {session ? (
-              <div className="relative">
                 <button
                   onClick={() => setShowUser(!showUser)}
                   className="relative group"
                 >
-                  <UserGearIcon
-                  fontSize='medium'
+                  <UserCircleIcon 
+                  fontSize={26}
                   className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`}
-                />
+                  />
                 </button>
-              </div>
             ) : (
               <button
                 onClick={() => router.push('/signin')}
                 className='relative group'
               >
                 <SignInIcon
-                  fontSize='medium'
+                  fontSize={24}
                   className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`}
                 />
               </button>
@@ -152,7 +150,7 @@ export default function Header() {
           
           {/* Cart */}
           <Link href="/Cart" className="relative group">
-            <ShoppingCartIcon fontSize="medium" className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`} />
+            <ShoppingCartIcon fontSize={24} className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`} />
             {cart.length > 0 && (
               <span
                 className={`absolute -top-2 -right-2 bg-accent text-white rounded-full w-5 h-5 flex items-center justify-center text-xs ${
@@ -165,7 +163,7 @@ export default function Header() {
           </Link>
           {/* Wishlist */}
           <Link href="/WishList" className="relative group">
-            <HeartIcon fontSize="medium" className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`} />
+            <HeartIcon fontSize={24} className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`} />
             {wishlist.length > 0 && (
               <span
                 className={"absolute -top-2 -right-2 bg-accent text-white rounded-full w-5 h-5 flex items-center justify-center text-xs"}
@@ -180,7 +178,7 @@ export default function Header() {
             onClick={() => setShowSearch(true)}
           >
             <MagnifyingGlassIcon
-              fontSize='medium'
+              fontSize={24}
               className={` group-hover:text-red-400 transition ${isScrolled || mobileMenuOpen ? 'text-neutral-200' : 'text-primary'}`}
             />
 

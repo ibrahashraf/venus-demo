@@ -151,10 +151,10 @@ export default function CartSecondStep( {
               <strong>: المحافظة</strong>
             </p>
             <button
-              className=" text-blue-600 absolute top-4 left-4"
+              className=" text-blue-600 absolute top-4 left-4 flex justify-center items-center gap-2"
               onClick={() => setEditMode(true)}
             >
-             <PencilSimpleLineIcon fontSize="small" /> تعديل 
+             <PencilSimpleLineIcon fontSize={20} /> تعديل 
             </button>
           </div>
         ) : (

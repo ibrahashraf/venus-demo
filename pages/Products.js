@@ -1,5 +1,5 @@
 import ProductBox from "@/components/ProductBox";
-import { ArrowRightIcon , XIcon, FadersHorizontalIcon , SortAscendingIcon  } from "@phosphor-icons/react";
+import { ArrowLeftIcon , XIcon, FadersHorizontalIcon , SortAscendingIcon  } from "@phosphor-icons/react";
 import {  useEffect, useRef, useState } from "react";
 import ReactSlider from 'react-slider';
 import { useRouter } from "next/router";
@@ -204,7 +204,7 @@ export default function Products({  }) {
       onClick={onClick}
       className="flex justify-between items-center text-xl  text-neutral-800 px-4 py-3 rounded-sm shadow-sm border-b hover:bg-neutral-100"
     >
-      <ArrowRightIcon className="text-xl" />
+      <ArrowLeftIcon className="text-xl" />
       <span>{title}</span>
     </button>
   )
@@ -238,7 +238,7 @@ export default function Products({  }) {
               <div className="flex items-center justify-between p-4 ">
                 <button onClick={() => setActiveFilter(null)}>
                   {activeFilter !== null && (
-                    <ArrowRightIcon className="text-3xl" />
+                    <ArrowLeftIcon className="text-3xl" />
                   )}
                 </button>
                 <h2 className="text-2xl font-bold">

@@ -360,11 +360,11 @@ export default function ProductPage() {
                         <span className="text-sm ">... جاري التحميل</span>
                       ) : inWishlist ? (
                         <span className="text-md flex items-center gap-2">
-                          <HeartIcon weight="fill" fontSize="small" /> إزالة من المفضلة
+                          <HeartIcon weight="fill" fontSize="large" /> إزالة من المفضلة
                         </span>
                       ) : (
                         <span className="text-md flex items-center gap-2">
-                          <HeartIcon  fontSize="small" /> إضافة إلى المفضلة
+                          <HeartIcon  fontSize="large" /> إضافة إلى المفضلة
                         </span>
                       )}
                     </button>

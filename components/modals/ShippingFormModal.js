@@ -77,12 +77,12 @@ export default function ShippingFormModal({ onClose }) {
             id="shippingFormModalBackground"
             onClick={handleBackgroundClick}
         >
-            <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-md relative">
+            <div className="bg-white py-12 px-8 rounded-lg shadow-lg w-full max-w-md relative">
                 <button
                     onClick={onClose}
                     className="absolute top-3 left-3 text-gray-500 hover:text-black"
                 >
-                    <XIcon />
+                    <XIcon fontSize={24} />
                 </button>
 
                 <h2 className="text-xl font-semibold mb-4">بيانات الشحن</h2>

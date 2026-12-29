@@ -31,24 +31,24 @@ export default function CarouselModal({ images, alt, initialIndex = 0, onClose }
         {/* Close Button */}
         <div className="absolute top-4 right-4 text-white z-50">
             <button onClick={onClose}>
-            <XIcon fontSize="large" />
+            <XIcon fontSize={32} />
             </button>
         </div>
         <div className="relative w-[90%] sm:w-[500px] rounded-sm overflow-hidden">
             {/* Left Arrow */}
             <button
                 onClick={handlePrev}
-                className="absolute -left-3 sm:left-0 top-1/2 -translate-y-1/2 text-white z-50 hover:text-gray-300"
+                className="absolute left-0 top-1/2 -translate-y-1/2 text-white md:text-black z-50 rounded-full md:bg-white/60 md:p-[6px]"
             >
-                <CaretLeftIcon fontSize="large" />
+                <CaretLeftIcon className="text-2xl md:text-xl" />
             </button>
 
             {/* Right Arrow */}
             <button
                 onClick={handleNext}
-                className="absolute -right-3 sm:right-0 top-1/2 -translate-y-1/2 text-white z-50 hover:text-gray-300"
+                className="absolute right-0 top-1/2 -translate-y-1/2 text-white md:text-black z-50 rounded-full md:bg-white/60 md:p-[6px]"
             >
-                <CaretRightIcon  fontSize="large" />
+                <CaretRightIcon  className="text-2xl md:text-xl" />
             </button>
 
             {/* Image Carousel */}
