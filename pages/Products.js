@@ -111,8 +111,8 @@ export default function Products({  }) {
     const uniqueColors = [
       ...new Set(products.flatMap((product) => product.variants.map((v) => v.color))),
     ];
+    axiosClient.get("/api/filtersizes").then(res => {setSizes(res.data[0]?.sizes || uniqueSizes)}).catch(err => console.log(err));
 
-    setSizes(uniqueSizes);
     setColors(uniqueColors);
   
   }, [products]);
@@ -134,7 +134,7 @@ export default function Products({  }) {
     
 
     if (selectedSizes.length > 0) {
-      filtered = filtered.filter(product => product.variants.some(variant => selectedSizes.includes(variant.size)));
+      filtered = filtered.filter(product => product.filterSize && selectedSizes.includes(product.filterSize));
     }
 
     if (selectedColors.length > 0) {

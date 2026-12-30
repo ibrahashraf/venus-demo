@@ -5,6 +5,7 @@ const ProductSchema = new Schema({
     description: String,
     images: [{ type: String }],
     category: { type: mongoose.Types.ObjectId, ref: 'Category' },
+    filterSize: { type: String },
     parentCategory: { type: mongoose.Types.ObjectId, ref: 'Category' },
     variants: [
         {
