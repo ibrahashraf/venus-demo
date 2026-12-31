@@ -19,7 +19,6 @@ export default function Products({  }) {
   const [ selectedCategory, setSelectedCategory ] = useState(null);
   const [ selectedSizes, setSelectedSizes ] = useState([]);
   const [ selectedColors, setSelectedColors ] = useState([]);
-  const [ filteredProducts, setFilteredProducts ] = useState(products);
   const [ sizes, setSizes ] = useState([]);
   const [ colors, setColors ] = useState([]);
   const [ openFilters, setOpenFilters ] = useState(false);
@@ -29,13 +28,80 @@ export default function Products({  }) {
   const router = useRouter();
   const sortRef = useRef();
   const sortButtonRef = useRef();
+  const fetchIdRef = useRef(0);
+  const [ productsStateReady, setProductsStateReady ] = useState(false);
+  const [ isRestoring, setIsRestoring ] = useState(false);
+  const [ restorePage, setRestorePage ] = useState(1);
+  const [ restoreScrollY, setRestoreScrollY ] = useState(null);
+  const [ loadedPage, setLoadedPage ] = useState(0);
   const limit = 32  ;
+
+  useEffect(() => {
+    let savedState = null;
+    if (sessionStorage.getItem("venus-products-return") === "true") {
+      sessionStorage.removeItem("venus-products-return");
+      const serializedState = sessionStorage.getItem("venus-products-return-state");
+      sessionStorage.removeItem("venus-products-return-state");
+
+      if (serializedState) {
+        try {
+          savedState = JSON.parse(serializedState);
+        } catch (error) {
+          console.error("Failed to restore products state:", error);
+        }
+      }
+    }
+
+    if (savedState) {
+      setSelectedCategory(savedState.selectedCategory || null);
+      setSelectedSizes(Array.isArray(savedState.selectedSizes) ? savedState.selectedSizes : []);
+      setSelectedColors(Array.isArray(savedState.selectedColors) ? savedState.selectedColors : []);
+      setSortOption(typeof savedState.sortOption === "string" ? savedState.sortOption : "");
+      const savedPage = Number(savedState.page);
+      setRestorePage(Number.isInteger(savedPage) && savedPage > 0 ? savedPage : 1);
+      setRestoreScrollY(Number.isFinite(Number(savedState.scrollY)) ? Number(savedState.scrollY) : 0);
+      setIsRestoring(true);
+    }
+
+    setProductsStateReady(true);
+  }, []);
+
+  useEffect(() => {
+    const saveProductsState = (url) => {
+      if (!url.split("?")[0].startsWith("/product/")) return;
+
+      sessionStorage.setItem("venus-products-return-state", JSON.stringify({
+        page,
+        selectedCategory,
+        selectedSizes,
+        selectedColors,
+        sortOption,
+        scrollY: window.scrollY,
+      }));
+    };
+
+    router.events.on("routeChangeStart", saveProductsState);
+    return () => router.events.off("routeChangeStart", saveProductsState);
+  }, [router.events, page, selectedCategory, selectedSizes, selectedColors, sortOption]);
   
   useEffect(() => {
+    if (!productsStateReady) return;
+    const requestId = ++fetchIdRef.current;
+
     async function fetchProducts() {
       setLoading(true);
       try {
-        const { data } = await axiosClient.get(`/api/products?page=${page}&limit=${limit}`);
+        const params = new URLSearchParams({
+          page: String(page),
+          limit: String(limit),
+        });
+        if (selectedCategory?._id) params.set("category", selectedCategory._id);
+        selectedSizes.forEach((size) => params.append("size", size));
+        selectedColors.forEach((color) => params.append("color", color));
+        if (sortOption) params.set("sort", sortOption);
+
+        const { data } = await axiosClient.get(`/api/products?${params.toString()}`);
+        if (requestId !== fetchIdRef.current) return;
 
         if (page === 1) {
           setProducts(data.products);
@@ -44,15 +110,37 @@ export default function Products({  }) {
         }
 
         setPages(data.pages);
+        setLoadedPage(page);
       } catch (error) {
-        console.error("Failed to fetch products:", error);
+        if (requestId === fetchIdRef.current) {
+          console.error("Failed to fetch products:", error);
+        }
       } finally {
-        setLoading(false);
+        if (requestId === fetchIdRef.current) {
+          setLoading(false);
+        }
       }
     }
 
     fetchProducts();
-  }, [ page ]);
+  }, [productsStateReady, page, selectedCategory?._id, selectedSizes, selectedColors, sortOption]);
+
+  useEffect(() => {
+    if (!isRestoring || loadedPage === 0) return;
+
+    if (loadedPage < Math.min(restorePage, pages)) {
+      setPage(loadedPage + 1);
+    } else {
+      setIsRestoring(false);
+    }
+  }, [isRestoring, loadedPage, restorePage, pages]);
+
+  useEffect(() => {
+    if (isRestoring || restoreScrollY === null) return;
+
+    window.scrollTo({ top: restoreScrollY });
+    setRestoreScrollY(null);
+  }, [isRestoring, restoreScrollY]);
 
   useEffect(() => {
     const { category } = router.query;
@@ -75,6 +163,7 @@ export default function Products({  }) {
 
     if (Wantedcategory) {
       setSelectedCategory(Wantedcategory);
+      setPage(1);
     }
   }, [router.query, categories]);
 
@@ -105,57 +194,19 @@ export default function Products({  }) {
     axiosClient.get("/api/categories").then(res => {
       setCategories(res.data);
     }).catch(err => console.log(err));
+    axiosClient.get("/api/filtersizes").then(res => {setSizes(res.data[0]?.sizes || [])}).catch(err => console.log(err));
+  }, []);
+
+  useEffect(() => {
     const uniqueSizes = [
       ...new Set(products.flatMap((product) => product.variants.map((v) => v.size))),
     ];
     const uniqueColors = [
       ...new Set(products.flatMap((product) => product.variants.map((v) => v.color))),
     ];
-    axiosClient.get("/api/filtersizes").then(res => {setSizes(res.data[0]?.sizes || uniqueSizes)}).catch(err => console.log(err));
-
+    setSizes((currentSizes) => currentSizes.length ? currentSizes : uniqueSizes);
     setColors(uniqueColors);
-  
   }, [products]);
-
-  useEffect(() => {
-    let filtered = [...products].filter(product => product.variants.map(v => v.stock).reduce((a, b) => a + b, 0) > 0); // Filter out products with no stock
-
-    if (selectedCategory) {
-      let selectedAndChildCategoryIds = [selectedCategory._id];
-
-      if (Array.isArray(selectedCategory.children)) {
-        selectedAndChildCategoryIds.push(...selectedCategory.children.map(child => child._id));
-      }
-
-      filtered = filtered.filter(product =>
-        selectedAndChildCategoryIds.includes(product.category?.toString())
-      );
-    }
-    
-
-    if (selectedSizes.length > 0) {
-      filtered = filtered.filter(product => product.filterSize && selectedSizes.includes(product.filterSize));
-    }
-
-    if (selectedColors.length > 0) {
-      filtered = filtered.filter(product => product.variants.some(variant => selectedColors.includes(variant.color)));
-    }
-
-    if (sortOption === 'newest') {
-      filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    }
-
-    if (sortOption === 'price-highest') {
-      filtered.sort((a, b) => b.variants[0].price - a.variants[0].price);
-    }
-
-    if (sortOption === 'price-lowest') {
-      filtered.sort((a, b) => a.variants[0].price - b.variants[0].price);
-    }
-
-    setFilteredProducts(filtered);
-    
-  }, [selectedCategory, selectedSizes, selectedColors, products, sortOption]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -168,6 +219,7 @@ export default function Products({  }) {
     } else {
       setSelectedCategory(category);
     }
+    setPage(1);
   };
 
   const handleSizeChange = (size) => {
@@ -177,6 +229,7 @@ export default function Products({  }) {
     } else {
       setSelectedSizes([...selectedSizes, size]);
     }
+    setPage(1);
   };
 
   const handleColorChange = (color) => {
@@ -186,6 +239,7 @@ export default function Products({  }) {
     } else {
       setSelectedColors([...selectedColors, color]);
     }
+    setPage(1);
   };
   const handleBackgroundClick = (e) => {
       if (e.target.id === "sideBarBackground") {
@@ -328,20 +382,6 @@ export default function Products({  }) {
                 }
                   {/* Reset Filters Button */}
                   <div className="flex flex-col gap-5 absolute bottom-16 sm:bottom-4 w-full p-6 right-0">
-                    <div className="flex flex-col justify-center w-full ">
-                      <button
-                        onClick={() => {
-                          scrollToTop();
-                          setSelectedSizes([]);
-                          setSelectedColors([]);
-                          setSelectedCategory(null);
-                        }}
-                        className="w-full bg-accent hover:bg-red-700 text-white py-2 rounded-sm font-bold shadow-md transition-all"
-                        disabled={!selectedSizes.length && !selectedColors.length && !selectedCategory}
-                      >
-                        إعادة تعيين التصفية
-                      </button>
-                    </div>
                     <div>
                       <button
                         onClick={() => {
@@ -350,7 +390,22 @@ export default function Products({  }) {
                         }}
                         className="w-full bg-primary hover:bg-neutral-800 text-white py-2 rounded-sm font-bold shadow-md transition-all"
                       >
-                        تطبيق التصفية
+                        تطبيق
+                      </button>
+                    </div>
+                    <div className="flex flex-col justify-center w-full ">
+                      <button
+                        onClick={() => {
+                          scrollToTop();
+                          setSelectedSizes([]);
+                          setSelectedColors([]);
+                          setSelectedCategory(null);
+                          setPage(1);
+                        }}
+                        className="w-full bg-accent hover:bg-red-700 text-white py-2 rounded-sm font-bold shadow-md transition-all"
+                        disabled={!selectedSizes.length && !selectedColors.length && !selectedCategory}
+                      >
+                        الغاء
                       </button>
                     </div>
                   </div>
@@ -377,20 +432,20 @@ export default function Products({  }) {
                   {openSort && (
                     <div ref={sortRef} className="absolute top-16 left-0 w-60 z-30  flex flex-col  bg-white text-black shadow-lg rounded-sm border ">
                       <button 
-                        onClick={() => {setOpenSort(false); setSortOption("newest")}}
+                        onClick={() => {setOpenSort(false); setSortOption("newest"); setPage(1)}}
                         className={`block w-full px-4 py-2 hover:bg-gray-100 hover:text-red-500 rounded-b-lg transition text-right ${sortOption === "newest" ? " bg-neutral-50" : ""}`}
                       >
                         الأحدث
                       </button>
                       <button 
-                        onClick={() => {setOpenSort(false); setSortOption("price-highest")}}
-                        className={`block w-full px-4 py-2 hover:bg-gray-100 hover:text-red-500 rounded-b-lg transition text-right ${sortOption === "price-highest" ? " bg-neutral-50" : ""}`}
+                        onClick={() => {setOpenSort(false); setSortOption("price-lowest"); setPage(1)}}
+                        className={`block w-full px-4 py-2 hover:bg-gray-100 hover:text-red-500 rounded-b-lg transition text-right ${sortOption === "price-lowest" ? " bg-neutral-50" : ""}`}
                       >
                         السعر: من الأقل للأعلى
                       </button>
                       <button 
-                        onClick={() => {setOpenSort(false); setSortOption("price-lowest")}}
-                        className={`block w-full px-4 py-2 hover:bg-gray-100 hover:text-red-500 rounded-b-lg transition text-right ${sortOption === "price-lowest" ? " bg-neutral-50" : ""}`}
+                        onClick={() => {setOpenSort(false); setSortOption("price-highest"); setPage(1)}}
+                        className={`block w-full px-4 py-2 hover:bg-gray-100 hover:text-red-500 rounded-b-lg transition text-right ${sortOption === "price-highest" ? " bg-neutral-50" : ""}`}
                       >
                         السعر: من الأعلى للأقل
                       </button>
@@ -410,11 +465,11 @@ export default function Products({  }) {
               </div>
               {/* breadcrumbs */}
               { selectedCategory && (<div className="justify-self-start max-sm:text-md mt-2 pb-2">
-                   <button className="text-neutral-500 hover:text-primary" onClick={() => { scrollToTop(); setSelectedCategory(null); }}>كل الأقسام</button>
+                   <button className="text-neutral-500 hover:text-primary" onClick={() => { scrollToTop(); setSelectedCategory(null); setPage(1); }}>كل الأقسام</button>
                 {
                   selectedCategory?.parentCategory ? (
                     <>
-                        <button className="text-neutral-500 hover:text-primary" onClick={() => { scrollToTop(); setSelectedCategory(categories.find((c) => c._id === selectedCategory?.parentCategory)); }}> / {categories.find((c) => c._id === selectedCategory?.parentCategory)?.name}</button>
+                        <button className="text-neutral-500 hover:text-primary" onClick={() => { scrollToTop(); setSelectedCategory(categories.find((c) => c._id === selectedCategory?.parentCategory)); setPage(1); }}> / {categories.find((c) => c._id === selectedCategory?.parentCategory)?.name}</button>
                       <span> / {selectedCategory?.name}</span>
                     </>
                   ) : (
@@ -427,7 +482,7 @@ export default function Products({  }) {
     
             {/* Products Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-20">
-                {filteredProducts.map((product) => (
+                {products.map((product) => (
                   <div key={product._id}>
                     <ProductBox {...product} />
                   </div>

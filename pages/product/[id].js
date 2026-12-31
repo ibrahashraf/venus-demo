@@ -1,10 +1,11 @@
-import { useContext, useState, useEffect } from "react";
+import { useContext, useState, useEffect, useRef } from "react";
+import { trackMetaEvent } from "@/lib/metaPixel";
 import { useRouter } from "next/router";
 import { CartContext } from "@/contexts/CartContext";
 import { WishListContext } from "@/contexts/WishListContext";
 import { PromotionDisplayContext } from "@/contexts/PromotionDisplayContext";
-import { HeartIcon } from '@phosphor-icons/react';
 import { event } from "@/lib/gtag";
+import { HeartIcon, ArrowLeftIcon } from '@phosphor-icons/react';
 import SignInModal from "@/components/modals/SignInModal";
 import ImageCarousel from "@/components/ImageCarousel";
 import ProductsSlider from "@/components/ProductsSlider";
@@ -14,6 +15,7 @@ import { PuffLoader } from "react-spinners";
 import Head from "next/head";
 import Button from "@/components/ui/Button";
 import axiosClient from "@/lib/axiosClient";
+import Link from "next/link";
 
 export default function ProductPage() {
   const router = useRouter();
@@ -35,6 +37,7 @@ export default function ProductPage() {
   const [error, setError] = useState(null);
   const [statusCode, setStatusCode] = useState(null);
   const [pageLoading, setPageLoading] = useState(true);
+  const viewedProductIdRef = useRef(null);
   
 
   useEffect(() => {
@@ -99,6 +102,59 @@ export default function ProductPage() {
       },
     });
   }, [price]);
+
+  useEffect(() => {
+    if (!product || promotionLoading) return;
+
+    const productId = String(product._id);
+
+    // Prevent duplicate events for the same product
+    if (viewedProductIdRef.current === productId) return;
+
+    // The first available variant is selected by default
+    const defaultVariant =
+      product.variants?.find(v => v.stock > 0) ||
+      product.variants?.[0];
+
+    // Use the discounted price when applicable
+    const discounted = defaultVariant
+      ? getDiscountedPrice(product, defaultVariant)
+      : null;
+
+    const itemPrice =
+      discounted ?? defaultVariant?.price ?? product.price;
+
+    const params = {
+      content_ids: [productId],
+      content_type: "product",
+      content_name: product.title,
+    };
+
+    if (itemPrice !== undefined && itemPrice !== null) {
+      const numericPrice = Number(itemPrice);
+
+      if (Number.isFinite(numericPrice)) {
+        params.value = numericPrice;
+        params.currency = "EGP";
+        params.contents = [
+          {
+            id: productId,
+            quantity: 1,
+            item_price: numericPrice,
+          },
+        ];
+      }
+    }
+
+    if (product.category?.name) {
+      params.content_category = product.category.name;
+    }
+
+    trackMetaEvent("ViewContent", params);
+
+    viewedProductIdRef.current = productId;
+
+  }, [product, promotionLoading, getDiscountedPrice]);
 
   if (pageLoading) return <div className="flex justify-center items-center min-h-screen"><PuffLoader color="#000" size={50} /></div>;
   if (error) return <Error statusCode={statusCode} />;
@@ -295,8 +351,16 @@ export default function ProductPage() {
       </Head>
 
       <ErrorBoundary>
-        <div className="bg-neutral-100 py-12 min-h-screen">
+        <div className="bg-neutral-100 py-12 min-h-screen" dir="rtl">
           <div className="container mx-auto px-4">
+          <Link
+            href="/Products"
+            onClick={() => sessionStorage.setItem("venus-products-return", "true")}
+            className="flex items-center justify-end gap-2 px-6 text-right w-fit"
+          >
+            <ArrowLeftIcon weight="bold" className="rotate-180" />
+            <span className="text-lg">العودة </span>
+          </Link>
             <div className="flex flex-col lg:flex-row gap-12">
               <div className="relative flex justify-center items-center lg:w-1/2 px-5 ">
                 <ImageCarousel images={product.images} alt={product.description} />
