@@ -1,4 +1,5 @@
 import CheckoutItems from "@/components/cart/CheckoutItems";
+import { trackMetaEvent } from "@/lib/metaPixel";
 import ShippingForm from "@/components/cart/ShippingForm";
 import { useRef, useState } from "react";
 import { event } from "@/lib/gtag";
@@ -100,13 +101,38 @@ export default function CartSecondStep( {
         total,
         paymentMethod: paymentMethod,
         couponCodeId: appliedCoupon?._id || null,
-      }, {skipRedirect: true});
+      }, { skipRedirect: true });
+
       if (paymentMethod === "Pay on Delivery") {
+
+        // Meta Pixel: Lead
+        trackMetaEvent("Lead", {
+          content_ids: [
+            ...new Set(
+              cart.map(item => String(item.productId || item._id))
+            ),
+          ],
+          contents: cart.map(item => ({
+            id: String(item.productId || item._id),
+            quantity: Number(item.quantity) || 1,
+            item_price: Number(item.price),
+          })),
+          content_type: "product",
+          value: Number(total),
+          currency: "EGP",
+          num_items: cart.reduce(
+            (sum, item) => sum + (Number(item.quantity) || 1),
+            0
+          ),
+        });
+
         window.location.href = `/thank-you?orderNumber=${res.data.orderNumber}`;
         clearCart();
+
       } else if (res.data.url) {
         window.location.href = res.data.url;
       }
+
     } catch (error) {
       setFormError("حدث خطأ أثناء معالجة الدفع");
       console.error(error);
