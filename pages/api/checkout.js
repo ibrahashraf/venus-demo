@@ -8,6 +8,41 @@ import { Promotion } from "@/models/Promotion";
 import axiosClient from "@/lib/axiosClient";
 import { generateOrderNumber } from "@/lib/generateOrderNumber";
 
+function getRequestCookie(req, name) {
+  const cookieHeader = req.headers.cookie || "";
+
+  const cookie = cookieHeader
+    .split(";")
+    .map(item => item.trim())
+    .find(item => item.startsWith(`${name}=`));
+
+  if (!cookie) return null;
+
+  const value = cookie.slice(name.length + 1);
+
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
+function getClientIp(req) {
+  const cloudflareIp = req.headers["cf-connecting-ip"];
+
+  if (typeof cloudflareIp === "string" && cloudflareIp) {
+    return cloudflareIp;
+  }
+
+  const forwardedFor = req.headers["x-forwarded-for"];
+
+  if (typeof forwardedFor === "string") {
+    return forwardedFor.split(",")[0].trim();
+  }
+
+  return req.socket?.remoteAddress || null;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Invalid request method' });
@@ -40,6 +75,13 @@ export default async function handler(req, res) {
   if (!name || !phone || !address || !city || !governorate || !cart?.length || !paymentMethod) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
+
+  const metaAttribution = {
+    metaFbp: getRequestCookie(req, "_fbp"),
+    metaFbc: getRequestCookie(req, "_fbc"),
+    metaClientIpAddress: getClientIp(req),
+    metaClientUserAgent: req.headers["user-agent"] || null,
+  };
 
   const productIds = cart.map(item => item._id);
   const productsInfo = await Product.find({ _id: { $in: productIds } });
@@ -110,6 +152,7 @@ export default async function handler(req, res) {
       couponCodeId: couponCodeId || null,
       discount: discount || null,
       total,
+      ...metaAttribution,
     });
 
     res.status(201).json({
@@ -165,6 +208,7 @@ export default async function handler(req, res) {
     couponCodeId: couponCodeId || null,
     discount: discount || null,
     total,
+    ...metaAttribution,
   });
   try {
     // === 1. Create Intention ===
@@ -218,3 +262,4 @@ export default async function handler(req, res) {
 }
 
 }
+ 

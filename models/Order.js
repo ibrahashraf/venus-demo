@@ -38,6 +38,26 @@ const OrderSchema = new Schema({
         enum: ['Pending', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'],
         default: 'Pending',
     },
+    // Meta attribution data captured during checkout
+    metaFbp: String,
+    metaFbc: String,
+    metaClientIpAddress: String,
+    metaClientUserAgent: String,
+
+    // Meta Purchase event delivery
+    metaPurchaseEventId: String,
+    metaPurchaseStatus: {
+        type: String,
+        enum: ["not_sent", "pending", "sent", "failed"],
+        default: "not_sent",
+    },
+    metaPurchaseEventTime: Date,
+    metaPurchaseSentAt: Date,
+    metaPurchaseAttempts: {
+        type: Number,
+        default: 0,
+    },
+    metaPurchaseLastError: String,
     cancellationRequest: {
         type: {
             status: {
