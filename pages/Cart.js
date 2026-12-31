@@ -1,4 +1,5 @@
 import { useContext, useEffect, useReducer, useState } from "react";
+import { trackMetaEvent } from "@/lib/metaPixel";
 import { CartContext } from "@/contexts/CartContext";
 import { PromotionContext } from "@/contexts/PromotionContext";
 import { useSession } from "next-auth/react";
@@ -82,6 +83,24 @@ export default function Cart() {
   const total = (totalBeforeShipping + shippingCost);
 
   const proceedToSecondStep = () => {
+    if (!cart.length) return;
+
+    // Meta Pixel: InitiateCheckout
+    trackMetaEvent("InitiateCheckout", {
+      content_ids: [
+        ...new Set(cart.map(item => String(item._id))),
+      ],
+      contents: cart.map(item => ({
+        id: String(item._id),
+        quantity: Number(item.quantity) || 1,
+        item_price: Number(item.price),
+      })),
+      content_type: "product",
+      value: Number(totalBeforeShipping),
+      currency: "EGP",
+      num_items: totalProducts,
+    });
+
     setCartStep("second");
     window.scrollTo(0, 0);
   };
